@@ -39,6 +39,11 @@ WIKI_MIN_WORDS = 300
 SE_DUMP_URL = "https://archive.org/download/stackexchange/datascience.stackexchange.com.7z"
 SE_N_THREADS = 6000
 SE_MIN_SCORE = 1
+SE_SITE = "datascience.stackexchange.com"
+SE_DUMP_DATE = "2024-04"
+SE_MAX_OTHER_ANSWERS = 5
+SE_MIN_ACCEPTED_WORDS = 20
+SE_MAX_CODE_LINES = 30
 
 CHUNK_WORDS = 180
 CHUNK_OVERLAP = 40
