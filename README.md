@@ -21,10 +21,17 @@ python -m src.config            # creates the project directories
 
 Both sources are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
+## Usage
+
+```bash
+python -m src.ingest_wikipedia            # add --limit 20 for a quick test, --force to refetch
+pytest -q
+```
+
 ## Project status
 
 - [x] 0. Project structure, config and dependencies
-- [ ] 1. Wikipedia ingestion
+- [x] 1. Data ingestion — Wikipedia
 - [ ] 2. Stack Exchange ingestion
 - [ ] 3. Chunking and indexing
 - [ ] 4. Query generation
