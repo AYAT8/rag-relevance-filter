@@ -50,6 +50,20 @@ SE_MAX_CODE_LINES = 30
 CHUNK_WORDS = 180
 CHUNK_OVERLAP = 40
 MIN_CHUNK_WORDS = 30
+FORUM_MIN_POST_WORDS = 10
+
+CHUNKS_PATH = PROCESSED / "chunks.parquet"
+CHUNKS_STATS_PATH = PROCESSED / "chunks_stats.json"
+EMBEDDINGS_PATH = PROCESSED / "embeddings.npy"
+FAISS_INDEX_PATH = PROCESSED / "faiss.index"
+BM25_PATH = PROCESSED / "bm25.pkl"
+EMB_SHARDS_DIR = PROCESSED / "emb_shards"
+EMBED_SHARD_SIZE = 2000
+EMBED_BATCH_SIZE = 32
+BGE_QUERY_INSTRUCTION = "Represent this sentence for searching relevant passages: "
+RETRIEVAL_CANDIDATES = 50
+RETRIEVAL_EVAL_QUERIES = 300
+RETRIEVAL_REPORT_PATH = REPORTS / "retrieval_baseline.json"
 
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
 FILTER_BASE_MODEL = "prajjwal1/bert-mini"
