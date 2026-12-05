@@ -22,6 +22,7 @@ load_dotenv(ROOT / ".env")
 WIKI_CONTACT_EMAIL = os.getenv("WIKI_CONTACT_EMAIL", "unknown@example.com")
 USER_AGENT = f"rag-relevance-filter/0.1 (academic project; {WIKI_CONTACT_EMAIL})"
 
+WIKI_API_URL = "https://en.wikipedia.org/w/api.php"
 WIKI_CATEGORIES = [
     "Machine_learning",
     "Machine_learning_algorithms",
