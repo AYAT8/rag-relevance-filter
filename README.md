@@ -17,22 +17,27 @@ python -m src.config            # creates the project directories
 ## Data sources
 
 - **Wikipedia (English)**: ML articles collected through the MediaWiki API.
-- **Data Science Stack Exchange**: public data dump hosted on archive.org.
+- **Data Science Stack Exchange**: public data dump hosted on archive.org (dump of 2024-04, `Posts.xml` only).
 
 Both sources are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Attribution is preserved: every Wikipedia article keeps its URL and every forum thread keeps a link to its question
+(`https://datascience.stackexchange.com/q/<id>`).
 
 ## Usage
 
 ```bash
 python -m src.ingest_wikipedia            # add --limit 20 for a quick test, --force to refetch
+python -m src.ingest_stackexchange        # ~85 MB download; add --limit 50 for a quick test, --force to re-download
 pytest -q
 ```
+
+Corpus exploration: `notebooks/01_eda_corpus.ipynb` (figures in `reports/figures/`).
 
 ## Project status
 
 - [x] 0. Project structure, config and dependencies
 - [x] 1. Data ingestion — Wikipedia
-- [ ] 2. Stack Exchange ingestion
+- [x] 2. Data ingestion — Stack Exchange
 - [ ] 3. Chunking and indexing
 - [ ] 4. Query generation
 - [ ] 5. Dataset builder
