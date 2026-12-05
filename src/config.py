@@ -1,0 +1,69 @@
+"""Central configuration: paths, hyperparameters and model names."""
+
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+RAW = DATA / "raw"
+INTERIM = DATA / "interim"
+PROCESSED = DATA / "processed"
+MODELS = ROOT / "models"
+RUNS = ROOT / "runs"
+EVAL = ROOT / "eval"
+NOTEBOOKS = ROOT / "notebooks"
+APP = ROOT / "app"
+
+SEED = 42
+
+load_dotenv(ROOT / ".env")
+WIKI_CONTACT_EMAIL = os.getenv("WIKI_CONTACT_EMAIL", "unknown@example.com")
+USER_AGENT = f"rag-relevance-filter/0.1 (academic project; {WIKI_CONTACT_EMAIL})"
+
+WIKI_CATEGORIES = [
+    "Machine_learning",
+    "Machine_learning_algorithms",
+    "Classification_algorithms",
+    "Cluster_analysis_algorithms",
+    "Regression_analysis",
+    "Dimension_reduction",
+    "Ensemble_learning",
+    "Deep_learning",
+    "Artificial_neural_networks",
+]
+WIKI_MIN_WORDS = 300
+
+SE_DUMP_URL = "https://archive.org/download/stackexchange/datascience.stackexchange.com.7z"
+SE_N_THREADS = 6000
+SE_MIN_SCORE = 1
+
+CHUNK_WORDS = 180
+CHUNK_OVERLAP = 40
+MIN_CHUNK_WORDS = 30
+
+EMBED_MODEL = "BAAI/bge-small-en-v1.5"
+FILTER_BASE_MODEL = "prajjwal1/bert-mini"
+CROSS_ENCODER_REF = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+GEN_MODEL = "qwen2.5:3b"
+JUDGE_MODEL = "llama3.1:8b"
+
+TOP_K = 10
+RRF_K = 60
+FILTER_MAX_LEN = 256
+
+PROJECT_DIRS = [DATA, RAW, INTERIM, PROCESSED, MODELS, RUNS, EVAL, NOTEBOOKS, APP]
+
+
+def ensure_dirs() -> None:
+    """Create project directories, each with a .gitkeep file."""
+    for directory in PROJECT_DIRS:
+        directory.mkdir(parents=True, exist_ok=True)
+        (directory / ".gitkeep").touch(exist_ok=True)
+
+
+if __name__ == "__main__":
+    ensure_dirs()
+    for directory in PROJECT_DIRS:
+        print(directory.relative_to(ROOT).as_posix())

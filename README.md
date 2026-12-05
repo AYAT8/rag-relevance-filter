@@ -1,0 +1,35 @@
+# RAG with Chunk Relevance Filtering
+
+Retrieval-augmented generation over a heterogeneous Data Science / Machine Learning corpus.
+A small fine-tuned cross-encoder (`prajjwal1/bert-mini`) predicts whether each retrieved chunk is relevant to the query and drops noise before generation.
+The project measures answer faithfulness with and without the filter.
+
+## Setup
+
+```bash
+python -m venv .venv
+source .venv/Scripts/activate   # Windows (Git Bash); use .venv/bin/activate on Linux/macOS
+pip install -r requirements.txt
+cp .env.example .env            # then set WIKI_CONTACT_EMAIL
+python -m src.config            # creates the project directories
+```
+
+## Data sources
+
+- **Wikipedia (English)**: ML articles collected through the MediaWiki API.
+- **Data Science Stack Exchange**: public data dump hosted on archive.org.
+
+Both sources are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+## Project status
+
+- [x] 0. Project structure, config and dependencies
+- [ ] 1. Wikipedia ingestion
+- [ ] 2. Stack Exchange ingestion
+- [ ] 3. Chunking and indexing
+- [ ] 4. Query generation
+- [ ] 5. Dataset builder
+- [ ] 6. Relevance filter training
+- [ ] 7. RAG pipeline
+- [ ] 8. Evaluation
+- [ ] 9. Report
