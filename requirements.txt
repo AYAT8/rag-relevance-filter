@@ -27,6 +27,7 @@ ollama>=0.3
 # Notebooks and demo
 matplotlib>=3.8
 ipykernel>=6.29
+nbconvert>=7.16
 streamlit>=1.35
 
 # Tests

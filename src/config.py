@@ -15,6 +15,8 @@ RUNS = ROOT / "runs"
 EVAL = ROOT / "eval"
 NOTEBOOKS = ROOT / "notebooks"
 APP = ROOT / "app"
+REPORTS = ROOT / "reports"
+FIGURES = REPORTS / "figures"
 
 SEED = 42
 
