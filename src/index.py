@@ -77,6 +77,7 @@ def embed_in_shards(model: SentenceTransformer, texts: list[str]) -> np.ndarray:
     n_shards = (len(texts) + EMBED_SHARD_SIZE - 1) // EMBED_SHARD_SIZE
     start = time.perf_counter()
     done_now = 0
+    rows_now = 0
     for i in range(n_shards):
         path = shard_path(i)
         rows = texts[i * EMBED_SHARD_SIZE:(i + 1) * EMBED_SHARD_SIZE]
@@ -87,10 +88,12 @@ def embed_in_shards(model: SentenceTransformer, texts: list[str]) -> np.ndarray:
         np.save(tmp, vectors)
         tmp.replace(path)
         done_now += 1
+        rows_now += len(rows)
         elapsed = time.perf_counter() - start
-        eta = elapsed / done_now * (n_shards - i - 1) / 60
+        rate = rows_now / elapsed
+        eta = (len(texts) - (i + 1) * EMBED_SHARD_SIZE) / rate / 60
         print(f"{datetime.now():%H:%M:%S} shard {i + 1}/{n_shards} saved "
-              f"({len(rows) * done_now / elapsed:.1f} chunks/s, ~{eta:.0f} min left)", flush=True)
+              f"({rate:.1f} chunks/s, ~{max(eta, 0):.0f} min left)", flush=True)
     return np.concatenate([np.load(shard_path(i)) for i in range(n_shards)])
 
 
