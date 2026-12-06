@@ -1,0 +1,37 @@
+{
+  "n_queries": 300,
+  "seed": 42,
+  "query": "forum question title",
+  "target": "any accepted-answer chunk of the same thread",
+  "metrics": {
+    "bm25": {
+      "recall@1": 0.0533,
+      "recall@5": 0.2433,
+      "recall@10": 0.2967,
+      "mrr@10": 0.1384
+    },
+    "dense": {
+      "recall@1": 0.0767,
+      "recall@5": 0.3267,
+      "recall@10": 0.3933,
+      "mrr@10": 0.1848
+    },
+    "hybrid": {
+      "recall@1": 0.06,
+      "recall@5": 0.31,
+      "recall@10": 0.3733,
+      "mrr@10": 0.1651
+    }
+  },
+  "hybrid_top10_composition": {
+    "pct_article": 14.4,
+    "pct_forum": 85.6,
+    "pct_same_thread": 16.4,
+    "same_thread_role_pct": {
+      "question": 56.1,
+      "accepted_answer": 28.3,
+      "other_answer": 15.7
+    },
+    "pct_other_documents": 83.6
+  }
+}
