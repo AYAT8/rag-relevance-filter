@@ -70,6 +70,19 @@ RRF_WEIGHT_GRID = [0.0, 0.25, 0.5, 1.0]
 BM25_WEIGHT = 0.0
 RETRIEVAL_MODE = "dense" if BM25_WEIGHT == 0 else "hybrid"
 
+SYNTH_N_CHUNKS = 1500
+SYNTH_MAX_PER_DOC = 3
+SYNTH_MIN_CHUNK_WORDS = 60
+SYNTH_TEMPERATURE = 0.3
+SYNTH_MAX_TOKENS = 48
+SYNTH_PATH = PROCESSED / "synthetic_queries.jsonl"
+SYNTH_SAMPLE_PATH = PROCESSED / "synthetic_sample.json"
+SYNTH_STATS_PATH = PROCESSED / "synthetic_stats.json"
+SYNTH_MIN_WORDS = 6
+SYNTH_MAX_WORDS = 30
+SYNTH_COPY_NGRAM = 6
+CE_MIN_SCORE = 0.0
+
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
 FILTER_BASE_MODEL = "prajjwal1/bert-mini"
 CROSS_ENCODER_REF = "cross-encoder/ms-marco-MiniLM-L-6-v2"
