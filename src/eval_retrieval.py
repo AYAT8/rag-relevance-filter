@@ -7,7 +7,7 @@ from collections import Counter
 
 from tqdm import tqdm
 
-from src.config import INTERIM, RETRIEVAL_EVAL_QUERIES, RETRIEVAL_REPORT_PATH, SEED, TOP_K
+from src.config import BM25_WEIGHT, INTERIM, RETRIEVAL_EVAL_QUERIES, RETRIEVAL_REPORT_PATH, SEED, TOP_K
 from src.retriever import MODES, HybridRetriever
 
 CUTOFFS = (1, 5, 10)
@@ -15,12 +15,16 @@ ROLES = ("question", "accepted_answer", "other_answer")
 N_EXAMPLES = 2
 
 
-def sample_threads(n: int) -> list[dict]:
-    """Draw n forum threads with the project seed."""
+def load_threads() -> list[dict]:
+    """Forum threads sorted by doc_id, so that seeded sampling is reproducible."""
     with (INTERIM / "se_threads.jsonl").open(encoding="utf-8") as f:
         threads = [json.loads(line) for line in f]
-    threads.sort(key=lambda t: t["doc_id"])
-    return random.Random(SEED).sample(threads, n)
+    return sorted(threads, key=lambda t: t["doc_id"])
+
+
+def sample_threads(n: int) -> list[dict]:
+    """Draw n forum threads with the project seed."""
+    return random.Random(SEED).sample(load_threads(), n)
 
 
 def first_hit(results: list[dict], doc_id: str) -> int | None:
@@ -82,9 +86,18 @@ def print_examples(threads: list[dict], all_results: list[tuple[str, list[dict]]
             print(f"  {r['rank']}. [{r['source_type']} | {role} | {origin}] {snippet}")
 
 
+def update_report(fields: dict) -> dict:
+    """Merge fields into the report file, keeping sections written by other runs."""
+    report = json.loads(RETRIEVAL_REPORT_PATH.read_text(encoding="utf-8")) if RETRIEVAL_REPORT_PATH.exists() else {}
+    report.update(fields)
+    RETRIEVAL_REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    RETRIEVAL_REPORT_PATH.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    return report
+
+
 def main(n_queries: int) -> None:
     """Evaluate the three retrieval modes and save the report."""
-    retriever = HybridRetriever()
+    retriever = HybridRetriever(BM25_WEIGHT)
     threads = sample_threads(n_queries)
     hits = {mode: [] for mode in MODES}
     hybrid_results = []
@@ -96,16 +109,15 @@ def main(n_queries: int) -> None:
                 hybrid_results.append((thread["doc_id"], results))
 
     metrics = {mode: retrieval_metrics(hits[mode]) for mode in MODES}
-    report = {
+    report = update_report({
         "n_queries": n_queries,
         "seed": SEED,
+        "bm25_weight": retriever.bm25_weight,
         "query": "forum question title",
         "target": "any accepted-answer chunk of the same thread",
         "metrics": metrics,
         "hybrid_top10_composition": composition(hybrid_results),
-    }
-    RETRIEVAL_REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    RETRIEVAL_REPORT_PATH.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    })
     print_table(metrics)
     print(json.dumps(report["hybrid_top10_composition"], indent=2))
     print_examples(threads, hybrid_results)

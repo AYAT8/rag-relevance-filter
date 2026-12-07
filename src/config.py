@@ -64,6 +64,11 @@ BGE_QUERY_INSTRUCTION = "Represent this sentence for searching relevant passages
 RETRIEVAL_CANDIDATES = 50
 RETRIEVAL_EVAL_QUERIES = 300
 RETRIEVAL_REPORT_PATH = REPORTS / "retrieval_baseline.json"
+RRF_TUNING_QUERIES = 200
+RRF_TUNING_SEED = 43
+RRF_WEIGHT_GRID = [0.0, 0.25, 0.5, 1.0]
+BM25_WEIGHT = 0.0
+RETRIEVAL_MODE = "dense" if BM25_WEIGHT == 0 else "hybrid"
 
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
 FILTER_BASE_MODEL = "prajjwal1/bert-mini"
