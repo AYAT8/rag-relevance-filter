@@ -9,9 +9,11 @@ import pandas as pd
 from src.config import (
     BGE_QUERY_INSTRUCTION,
     BM25_PATH,
+    BM25_WEIGHT,
     CHUNKS_PATH,
     FAISS_INDEX_PATH,
     RETRIEVAL_CANDIDATES,
+    RETRIEVAL_MODE,
     RRF_K,
     TOP_K,
 )
@@ -24,13 +26,16 @@ METADATA = [
 ]
 
 
-def rrf_fuse(rankings: list[list[int]], rrf_k: int = RRF_K) -> list[tuple[int, float]]:
-    """Fuse ranked row lists with 1 / (rrf_k + rank); ties keep the best single rank first."""
+def rrf_fuse(
+    rankings: list[list[int]], weights: list[float] | None = None, rrf_k: int = RRF_K
+) -> list[tuple[int, float]]:
+    """Fuse ranked row lists with weight / (rrf_k + rank); ties keep the best single rank first."""
+    weights = weights or [1.0] * len(rankings)
     scores: dict[int, float] = {}
     best: dict[int, int] = {}
-    for ranking in rankings:
+    for ranking, weight in zip(rankings, weights):
         for rank, row in enumerate(ranking, start=1):
-            scores[row] = scores.get(row, 0.0) + 1.0 / (rrf_k + rank)
+            scores[row] = scores.get(row, 0.0) + weight / (rrf_k + rank)
             best[row] = min(best.get(row, rank), rank)
     return sorted(scores.items(), key=lambda item: (-item[1], best[item[0]], item[0]))
 
@@ -45,7 +50,8 @@ def _clean(value):
 class HybridRetriever:
     """Search chunks with BM25, dense embeddings or their RRF fusion; artifacts load on first use."""
 
-    def __init__(self) -> None:
+    def __init__(self, bm25_weight: float = BM25_WEIGHT) -> None:
+        self.bm25_weight = bm25_weight
         self._chunks: pd.DataFrame | None = None
         self._bm25 = None
         self._index = None
@@ -91,7 +97,7 @@ class HybridRetriever:
         scores, rows = self.index.search(vector.astype(np.float32), n)
         return [(int(r), float(s)) for r, s in zip(rows[0], scores[0]) if r != -1]
 
-    def search(self, query: str, k: int = TOP_K, mode: str = "hybrid") -> list[dict]:
+    def search(self, query: str, k: int = TOP_K, mode: str = RETRIEVAL_MODE) -> list[dict]:
         """Return the top-k chunks with rank, score, per-method ranks, metadata and text."""
         if mode not in MODES:
             raise ValueError(f"mode must be one of {MODES}")
@@ -101,7 +107,7 @@ class HybridRetriever:
         bm25_rank = {row: r for r, (row, _) in enumerate(bm25, start=1)}
         dense_rank = {row: r for r, (row, _) in enumerate(dense, start=1)}
         if mode == "hybrid":
-            ranked = rrf_fuse([[row for row, _ in bm25], [row for row, _ in dense]])
+            ranked = rrf_fuse([[row for row, _ in bm25], [row for row, _ in dense]], [self.bm25_weight, 1.0])
         else:
             ranked = bm25 or dense
         return [self._result(rank, row, score, bm25_rank, dense_rank) for rank, (row, score) in enumerate(ranked[:k], 1)]
