@@ -76,3 +76,13 @@ def test_shards_resume_skips_existing(tmp_path, monkeypatch):
     again = index_module.embed_in_shards(second, texts)
     assert second.calls == 1
     assert np.array_equal(full, again)
+
+
+def test_rrf_weights_scale_each_ranking():
+    fused = dict(rrf_fuse([[1, 2], [2, 1]], weights=[0.5, 1.0], rrf_k=60))
+    assert abs(fused[1] - (0.5 / 61 + 1 / 62)) < 1e-12
+    assert fused[2] > fused[1]
+
+
+def test_rrf_zero_weight_equals_second_ranking():
+    assert [row for row, _ in rrf_fuse([[9, 8, 7], [1, 2, 3]], weights=[0.0, 1.0])][:3] == [1, 2, 3]
