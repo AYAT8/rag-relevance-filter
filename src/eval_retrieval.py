@@ -1,4 +1,4 @@
-"""Retrieval baseline: forum question titles as queries, accepted-answer chunks as targets."""
+"""Retrieval baselines: forum titles -> accepted answers, and synthetic questions -> their source chunk."""
 
 import argparse
 import json
@@ -7,7 +7,7 @@ from collections import Counter
 
 from tqdm import tqdm
 
-from src.config import BM25_WEIGHT, INTERIM, RETRIEVAL_EVAL_QUERIES, RETRIEVAL_REPORT_PATH, SEED, TOP_K
+from src.config import BM25_WEIGHT, INTERIM, RETRIEVAL_EVAL_QUERIES, RETRIEVAL_REPORT_PATH, SEED, SYNTH_PATH, TOP_K
 from src.retriever import MODES, HybridRetriever
 
 CUTOFFS = (1, 5, 10)
@@ -30,6 +30,11 @@ def sample_threads(n: int) -> list[dict]:
 def first_hit(results: list[dict], doc_id: str) -> int | None:
     """Rank of the first accepted-answer chunk of the same thread, if any."""
     return next((r["rank"] for r in results if r["doc_id"] == doc_id and r["is_accepted"]), None)
+
+
+def source_rank(results: list[dict], chunk_id: str) -> int | None:
+    """Rank of the source chunk of a synthetic question, if retrieved."""
+    return next((r["rank"] for r in results if r["chunk_id"] == chunk_id), None)
 
 
 def retrieval_metrics(hits: list[int | None]) -> dict:
@@ -95,8 +100,28 @@ def update_report(fields: dict) -> dict:
     return report
 
 
+def evaluate_synthetic() -> None:
+    """Evaluate the three modes on accepted synthetic questions, target = their source chunk."""
+    with SYNTH_PATH.open(encoding="utf-8") as f:
+        queries = [q for q in map(json.loads, f) if q["accepted"]]
+    retriever = HybridRetriever(BM25_WEIGHT)
+    hits = {mode: [] for mode in MODES}
+    for q in tqdm(queries, desc="queries"):
+        for mode in MODES:
+            hits[mode].append(source_rank(retriever.search(q["query"], k=TOP_K, mode=mode), q["source_chunk_id"]))
+    metrics = {mode: retrieval_metrics(hits[mode]) for mode in MODES}
+    update_report({"synthetic": {
+        "n_queries": len(queries),
+        "bm25_weight": retriever.bm25_weight,
+        "query": "accepted synthetic question about a Wikipedia chunk",
+        "target": "the source chunk of the question",
+        "metrics": metrics,
+    }})
+    print_table(metrics)
+
+
 def main(n_queries: int) -> None:
-    """Evaluate the three retrieval modes and save the report."""
+    """Evaluate the three retrieval modes on forum titles and save the report."""
     retriever = HybridRetriever(BM25_WEIGHT)
     threads = sample_threads(n_queries)
     hits = {mode: [] for mode in MODES}
@@ -126,4 +151,9 @@ def main(n_queries: int) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--n-queries", type=int, default=RETRIEVAL_EVAL_QUERIES, help="number of sampled threads")
-    main(parser.parse_args().n_queries)
+    parser.add_argument("--queries", choices=("forum", "synthetic"), default="forum", help="query set to evaluate")
+    args = parser.parse_args()
+    if args.queries == "synthetic":
+        evaluate_synthetic()
+    else:
+        main(args.n_queries)

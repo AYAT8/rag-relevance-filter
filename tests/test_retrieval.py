@@ -86,3 +86,10 @@ def test_rrf_weights_scale_each_ranking():
 
 def test_rrf_zero_weight_equals_second_ranking():
     assert [row for row, _ in rrf_fuse([[9, 8, 7], [1, 2, 3]], weights=[0.0, 1.0])][:3] == [1, 2, 3]
+
+
+def test_source_rank():
+    from src.eval_retrieval import source_rank
+    results = [{"rank": 1, "chunk_id": "a"}, {"rank": 2, "chunk_id": "b"}]
+    assert source_rank(results, "b") == 2
+    assert source_rank(results, "z") is None
