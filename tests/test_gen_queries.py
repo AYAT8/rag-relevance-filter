@@ -1,7 +1,15 @@
 import pandas as pd
 import pytest
 
-from src.gen_queries import clean_output, compute_stats, copies_ngram, sample_chunks, text_reject_reason
+from src.gen_queries import (
+    apply_filters,
+    clean_output,
+    compute_stats,
+    copies_ngram,
+    refilter_records,
+    sample_chunks,
+    text_reject_reason,
+)
 
 PASSAGE = (
     "Gradient boosting builds an ensemble of shallow decision trees sequentially, each new tree fitting "
@@ -33,6 +41,9 @@ def test_length_and_format_filter():
     "What does the passage say about adding trees in boosting?",
     "According to the author, why are boosting trees kept shallow?",
     "How does this section describe the sequence of boosting trees?",
+    "What are some of the boosting libraries mentioned for tabular data?",
+    "Which loss is described above for fitting boosting trees?",
+    "Why is the above method sensitive to noisy labels in boosting?",
 ])
 def test_context_reference_filter(question):
     assert text_reject_reason(question, PASSAGE, set()) == "context_reference"
@@ -78,3 +89,29 @@ def test_compute_stats():
     stats = compute_stats(records)
     assert stats["accepted"] == 1 and stats["rejected_by_reason"] == {"length_or_format": 1}
     assert stats["mean_words_accepted"] == 6 and stats["mean_seconds_per_question"] == 3.0
+
+
+def test_both_is_not_a_context_reference():
+    assert text_reject_reason("What is the difference between both bagging and boosting methods?", PASSAGE, set()) is None
+
+
+def test_answerability_threshold():
+    question = "Why does each new boosting tree target remaining mistakes?"
+    assert apply_filters(question, PASSAGE, 0.5, set()) == "not_answerable"
+    assert apply_filters(question, PASSAGE, 1.0, set()) is None
+    assert apply_filters(question, PASSAGE, None, set()) == "not_answerable"
+
+
+def test_refilter_records_updates_decisions_in_order():
+    good = "Why does each new boosting tree target remaining mistakes?"
+    records = [
+        {"query": good, "source_chunk_id": "c1", "ce_score": 5.0, "accepted": True, "reject_reason": None},
+        {"query": good, "source_chunk_id": "c1", "ce_score": 5.0, "accepted": True, "reject_reason": None},
+        {"query": "Which boosting libraries are mentioned for tabular data?", "source_chunk_id": "c1",
+         "ce_score": 5.0, "accepted": True, "reject_reason": None},
+        {"query": "How are shallow boosting trees combined into one model?", "source_chunk_id": "c1",
+         "ce_score": 0.4, "accepted": True, "reject_reason": None},
+    ]
+    updated = refilter_records(records, {"c1": PASSAGE})
+    assert [r["reject_reason"] for r in updated] == [None, "duplicate", "context_reference", "not_answerable"]
+    assert [r["accepted"] for r in updated] == [True, False, False, False]
