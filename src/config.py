@@ -81,7 +81,7 @@ SYNTH_STATS_PATH = PROCESSED / "synthetic_stats.json"
 SYNTH_MIN_WORDS = 6
 SYNTH_MAX_WORDS = 30
 SYNTH_COPY_NGRAM = 6
-CE_MIN_SCORE = 0.0
+CE_MIN_SCORE = 1.0
 
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
 FILTER_BASE_MODEL = "prajjwal1/bert-mini"
