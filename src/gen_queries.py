@@ -51,7 +51,7 @@ _NUMBERING = re.compile(r"^\s*(?:\d+[.)]|[-*])\s+")
 _QUOTES = "\"'`“”‘’«»"
 _CONTEXT_REF = re.compile(
     r"\b(?:the|this|that|given|above|following)\s+(?:passage|text|article|section|paragraph)\b"
-    r"|\bpassage\b|\baccording to\b",
+    r"|\bpassage\b|\baccording to\b|\bmentioned\b|\bdescribed above\b|\bthe above\b",
     re.IGNORECASE,
 )
 _WORD = re.compile(r"\w+")
@@ -162,10 +162,8 @@ def process_chunk(chunk: pd.Series, cross_encoder: CrossEncoder, seen: set[str])
     start = time.perf_counter()
     question = clean_output(generate(chunk["text"]))
     gen_seconds = time.perf_counter() - start
-    reason = text_reject_reason(question, chunk["text"], seen)
     ce_score = float(cross_encoder.predict([(question, chunk["text"])])[0]) if question else None
-    if reason is None and ce_score < CE_MIN_SCORE:
-        reason = "not_answerable"
+    reason = apply_filters(question, chunk["text"], ce_score, seen)
     return {
         "query_id": f"synq::{chunk['chunk_id']}",
         "query": question,
@@ -195,6 +193,45 @@ def compute_stats(records: list[dict]) -> dict:
     }
 
 
+def apply_filters(question: str, passage: str, ce_score: float | None, seen: set[str]) -> str | None:
+    """Reject reason from the text filters, then the answerability threshold, or None."""
+    reason = text_reject_reason(question, passage, seen)
+    if reason is None and (ce_score is None or ce_score < CE_MIN_SCORE):
+        reason = "not_answerable"
+    return reason
+
+
+def refilter_records(records: list[dict], texts: dict[str, str]) -> list[dict]:
+    """Re-apply the current filters to stored questions in their original order, reusing ce_score."""
+    seen: set[str] = set()
+    updated = []
+    for record in records:
+        reason = apply_filters(record["query"], texts[record["source_chunk_id"]], record["ce_score"], seen)
+        if reason is None:
+            seen.add(record["query"].lower())
+        updated.append({**record, "accepted": reason is None, "reject_reason": reason})
+    return updated
+
+
+def write_stats(records: list[dict]) -> None:
+    """Save and print the statistics."""
+    stats = {**compute_stats(records), "ce_min_score": CE_MIN_SCORE}
+    SYNTH_STATS_PATH.write_text(json.dumps(stats, indent=2), encoding="utf-8")
+    print(json.dumps(stats, indent=2))
+
+
+def refilter() -> None:
+    """Rewrite the output file with the current filters, without calling the generator."""
+    texts = pd.read_parquet(CHUNKS_PATH, columns=["chunk_id", "text"]).set_index("chunk_id")["text"].to_dict()
+    records = refilter_records(read_records(), texts)
+    tmp = SYNTH_PATH.with_suffix(".tmp")
+    with tmp.open("w", encoding="utf-8") as f:
+        for record in records:
+            f.write(json.dumps(record, ensure_ascii=False) + "\n")
+    tmp.replace(SYNTH_PATH)
+    write_stats(records)
+
+
 def main(limit: int | None, force: bool) -> None:
     """Generate questions for the sampled chunks, resuming after already processed ones."""
     check_model_available()
@@ -221,14 +258,16 @@ def main(limit: int | None, force: bool) -> None:
             f.flush()
             records.append(record)
 
-    stats = compute_stats(records)
-    SYNTH_STATS_PATH.write_text(json.dumps(stats, indent=2), encoding="utf-8")
-    print(json.dumps(stats, indent=2))
+    write_stats(records)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--limit", type=int, default=None, help="process at most N new chunks")
     parser.add_argument("--force", action="store_true", help="discard previous results and the saved sample")
+    parser.add_argument("--refilter", action="store_true", help="re-apply the filters to stored questions only")
     args = parser.parse_args()
-    main(args.limit, args.force)
+    if args.refilter:
+        refilter()
+    else:
+        main(args.limit, args.force)
