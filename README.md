@@ -30,7 +30,11 @@ python -m src.ingest_wikipedia            # add --limit 20 for a quick test, --f
 python -m src.ingest_stackexchange        # ~85 MB download; add --limit 50 for a quick test, --force to re-download
 python -m src.chunking                    # 32,457 chunks -> data/processed/chunks.parquet
 python -m src.index                       # embeddings + FAISS + BM25; resumable shards (--limit 500 for a dry run)
-python -m src.eval_retrieval              # retrieval baseline -> reports/retrieval_baseline.json
+python -m src.tune_rrf                    # BM25 weight of the RRF fusion, on threads disjoint from the evaluation
+python -m src.eval_retrieval              # forum baseline -> reports/retrieval_baseline.json
+python -m src.gen_queries                 # synthetic questions for article chunks (Ollama, ~4 h; resumable, --limit 20 to test)
+python -m src.gen_queries --refilter      # re-apply the quality filters without regenerating
+python -m src.eval_retrieval --queries synthetic
 pytest -q
 ```
 
@@ -40,15 +44,42 @@ Embedding the full corpus with `bge-small-en-v1.5` takes about 2 hours on a 4-co
 
 ## Retrieval baseline
 
+### Forum queries
+
 300 forum threads sampled with seed 42. The query is the question title; a hit is any chunk of the accepted answer of the same thread. Chunk texts never contain titles (titles stay in metadata), so this measures retrieval without title leakage.
 
 | Mode | Recall@1 | Recall@5 | Recall@10 | MRR@10 |
 |---|---|---|---|---|
 | BM25 | 0.053 | 0.243 | 0.297 | 0.138 |
 | Dense (bge-small) | 0.077 | 0.327 | 0.393 | 0.185 |
-| Hybrid (RRF) | 0.060 | 0.310 | 0.373 | 0.165 |
+| Hybrid, unweighted RRF (step 3) | 0.060 | 0.310 | 0.373 | 0.165 |
+| Hybrid, tuned (`BM25_WEIGHT = 0`, same as dense) | 0.077 | 0.327 | 0.393 | 0.185 |
 
-In the hybrid top-10, 16.4% of the chunks come from the query's own thread and 83.6% from other documents: most retrieved context is noise for the generator, which is what the relevance filter targets.
+In the top-10, 17.1% of the chunks come from the query's own thread and 82.9% from other documents: most retrieved context is noise for the generator, which is what the relevance filter targets.
+
+### RRF tuning
+
+Score = `w / (RRF_K + bm25_rank) + 1 / (RRF_K + dense_rank)`, tuned on 200 threads drawn with seed 43 and explicitly disjoint from the 300 evaluation threads; selection by MRR@10.
+
+| BM25 weight | Recall@1 | Recall@5 | Recall@10 | MRR@10 |
+|---|---|---|---|---|
+| **0.0** | **0.085** | **0.395** | **0.465** | **0.210** |
+| 0.25 | 0.070 | 0.360 | 0.455 | 0.195 |
+| 0.5 | 0.075 | 0.350 | 0.430 | 0.193 |
+| 1.0 | 0.050 | 0.340 | 0.430 | 0.182 |
+
+BM25 lowers the ranking at every weight, so `BM25_WEIGHT = 0` and the default retrieval mode is dense.
+
+### Synthetic queries (articles)
+
+1,345 accepted questions written by `qwen2.5:3b` for 1,500 Wikipedia chunks (89.7% acceptance after the copy, context-reference, duplicate and cross-encoder filters). The target is the source chunk.
+
+| Mode | Recall@1 | Recall@5 | Recall@10 | MRR@10 |
+|---|---|---|---|---|
+| BM25 | 0.642 | 0.878 | 0.931 | 0.744 |
+| Dense (bge-small) | 0.607 | 0.883 | 0.927 | 0.725 |
+
+These questions are much easier than real queries: they stay lexically close to their chunk, which also explains why BM25 is slightly ahead here while dense wins on forum titles.
 
 ## Project status
 
@@ -56,7 +87,7 @@ In the hybrid top-10, 16.4% of the chunks come from the query's own thread and 8
 - [x] 1. Data ingestion — Wikipedia
 - [x] 2. Data ingestion — Stack Exchange
 - [x] 3. Chunking & indexing
-- [ ] 4. Query generation
+- [x] 4. RRF tuning & synthetic queries
 - [ ] 5. Dataset builder
 - [ ] 6. Relevance filter training
 - [ ] 7. RAG pipeline
