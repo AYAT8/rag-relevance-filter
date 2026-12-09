@@ -90,5 +90,31 @@
     },
     "best_bm25_weight": 0.0
   },
-  "bm25_weight": 0.0
+  "bm25_weight": 0.0,
+  "synthetic": {
+    "n_queries": 1345,
+    "bm25_weight": 0.0,
+    "query": "accepted synthetic question about a Wikipedia chunk",
+    "target": "the source chunk of the question",
+    "metrics": {
+      "bm25": {
+        "recall@1": 0.6416,
+        "recall@5": 0.8781,
+        "recall@10": 0.9309,
+        "mrr@10": 0.7441
+      },
+      "dense": {
+        "recall@1": 0.6067,
+        "recall@5": 0.8833,
+        "recall@10": 0.9271,
+        "mrr@10": 0.725
+      },
+      "hybrid": {
+        "recall@1": 0.6067,
+        "recall@5": 0.8833,
+        "recall@10": 0.9271,
+        "mrr@10": 0.725
+      }
+    }
+  }
 }
