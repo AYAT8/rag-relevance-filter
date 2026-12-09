@@ -88,6 +88,17 @@ def build_messages(passage: str) -> list[dict]:
     ]
 
 
+def check_model_available() -> None:
+    """Stop early with a clear message if the Ollama server cannot serve the generator model."""
+    try:
+        ollama.show(GEN_MODEL)
+    except (ollama.ResponseError, ConnectionError) as exc:
+        raise SystemExit(
+            f"Ollama cannot serve {GEN_MODEL!r} ({exc}). Start Ollama, check `ollama list`, "
+            f"then rerun: processed chunks are skipped."
+        ) from exc
+
+
 def generate(passage: str) -> str:
     """Ask the generator model for one question about the passage."""
     response = ollama.chat(
@@ -186,6 +197,7 @@ def compute_stats(records: list[dict]) -> dict:
 
 def main(limit: int | None, force: bool) -> None:
     """Generate questions for the sampled chunks, resuming after already processed ones."""
+    check_model_available()
     if force:
         SYNTH_PATH.unlink(missing_ok=True)
         SYNTH_SAMPLE_PATH.unlink(missing_ok=True)
