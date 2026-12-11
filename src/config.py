@@ -83,6 +83,21 @@ SYNTH_MAX_WORDS = 30
 SYNTH_COPY_NGRAM = 6
 CE_MIN_SCORE = 1.0
 
+TRAIN_N_FORUM_QUERIES = 4000
+NEG_CANDIDATES = 20
+N_HARD_NEG = 3
+N_SAME_THREAD_Q_NEG = 1
+N_RANDOM_NEG = 1
+MAX_POS_PER_QUERY = 3
+SPLIT_RATIOS = (0.70, 0.15, 0.15)
+AUDIT_N = 150
+CE_BATCH_SIZE = 1
+PAIRS_DIR = PROCESSED / "pairs"
+PAIRS_STATS_PATH = PAIRS_DIR / "stats.json"
+AUDIT_PATH = EVAL / "label_audit.csv"
+AUDIT_KEY_PATH = EVAL / "label_audit_key.csv"
+DATA_CARD_PATH = REPORTS / "data_card.md"
+
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
 FILTER_BASE_MODEL = "prajjwal1/bert-mini"
 CROSS_ENCODER_REF = "cross-encoder/ms-marco-MiniLM-L-6-v2"
