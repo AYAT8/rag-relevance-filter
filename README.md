@@ -35,6 +35,9 @@ python -m src.eval_retrieval              # forum baseline -> reports/retrieval_
 python -m src.gen_queries                 # synthetic questions for article chunks (Ollama, ~4 h; resumable, --limit 20 to test)
 python -m src.gen_queries --refilter      # re-apply the quality filters without regenerating
 python -m src.eval_retrieval --queries synthetic
+python -m src.build_dataset               # relevance pairs (over 1 h on CPU; resumable, --estimate 100 to time it)
+python -m src.make_audit                  # 150 pairs to label by hand in eval/label_audit.csv
+python -m src.score_audit                 # once human_label is filled: agreement with the automatic labels
 pytest -q
 ```
 
@@ -81,6 +84,18 @@ BM25 lowers the ranking at every weight, so `BM25_WEIGHT = 0` and the default re
 
 These questions are much easier than real queries: they stay lexically close to their chunk, which also explains why BM25 is slightly ahead here while dense wins on forum titles.
 
+## Relevance dataset
+
+30,114 (query, chunk) pairs from 4,000 forum titles and 1,345 synthetic questions. Positives are accepted-answer or source chunks; negatives are retrieved, same-thread question and random chunks. Splits are grouped by positive document.
+
+| Split | Queries | Pairs | Positives | Negatives |
+|---|---|---|---|---|
+| Train | 3,745 | 21,062 | 5,100 | 15,962 |
+| Val | 795 | 4,497 | 1,091 | 3,406 |
+| Test | 805 | 4,555 | 1,086 | 3,469 |
+
+Construction rules, statistics and limitations: [reports/data_card.md](reports/data_card.md).
+
 ## Project status
 
 - [x] 0. Project structure, config and dependencies
@@ -88,7 +103,7 @@ These questions are much easier than real queries: they stay lexically close to 
 - [x] 2. Data ingestion — Stack Exchange
 - [x] 3. Chunking & indexing
 - [x] 4. RRF tuning & synthetic queries
-- [ ] 5. Dataset builder
+- [x] 5. Relevance dataset
 - [ ] 6. Relevance filter training
 - [ ] 7. RAG pipeline
 - [ ] 8. Evaluation
