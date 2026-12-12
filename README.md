@@ -86,13 +86,13 @@ These questions are much easier than real queries: they stay lexically close to 
 
 ## Relevance dataset
 
-30,114 (query, chunk) pairs from 4,000 forum titles and 1,345 synthetic questions. Positives are accepted-answer or source chunks; negatives are retrieved, same-thread question and random chunks. Splits are grouped by positive document.
+32,594 (query, chunk) pairs from 4,000 forum titles and 1,345 synthetic questions. Positives are accepted-answer or source chunks; negatives are retrieved, same-thread question and random chunks. Splits are grouped by positive document.
 
 | Split | Queries | Pairs | Positives | Negatives |
 |---|---|---|---|---|
-| Train | 3,745 | 21,062 | 5,100 | 15,962 |
-| Val | 795 | 4,497 | 1,091 | 3,406 |
-| Test | 805 | 4,555 | 1,086 | 3,469 |
+| Train | 3,745 | 22,840 | 5,100 | 17,740 |
+| Val | 795 | 4,859 | 1,091 | 3,768 |
+| Test | 805 | 4,895 | 1,086 | 3,809 |
 
 Construction rules, statistics and limitations: [reports/data_card.md](reports/data_card.md).
 
