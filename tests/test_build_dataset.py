@@ -17,6 +17,7 @@ def corpus():
     rows += [chunk("o0", "se::1", 6, "forum", "other_answer")]
     rows += [chunk(f"w{i}", "wiki::1", i, "article") for i in range(3)]
     rows += [chunk(f"x{i}", f"se::{10 + i}", 0, "forum", "accepted_answer") for i in range(30)]
+    rows += [chunk(f"y{i}", f"se::{50 + i}", 0, "forum", "question") for i in range(5)]
     return Corpus(pd.DataFrame(rows))
 
 
@@ -38,6 +39,10 @@ def scorer(corpus, values, default=0.0):
 
 def ids(record, pair_type):
     return [p["chunk_id"] for p in record["pairs"] if p["pair_type"] == pair_type]
+
+
+def decided(record, decision):
+    return [c["chunk_id"] for c in record["candidates"] if c["decision"] == decision]
 
 
 def test_forum_pairs_respect_exclusions(corpus, forum_query):
@@ -64,9 +69,43 @@ def test_false_negatives_are_replaced_by_next_candidates(corpus, forum_query):
     values = {"a0": 1.0, "a1": 4.0, "x0": 4.0, "x1": 3.9, "x2": 9.0, "x4": 8.0}
     ranking = [f"x{i}" for i in range(8)]
     record = build_query_record(forum_query, ranking, corpus, scorer(corpus, values))
-    assert record["false_negatives"] == ["x0", "x2", "x4"]
-    assert ids(record, "hard_retrieved") == ["x1", "x3", "x5"]
-    assert record["hard_examined"] == 6
+    assert decided(record, "false_negative") == ["x0", "x2", "x4"]
+    assert ids(record, "hard_retrieved") == decided(record, "kept") == ["x1", "x3", "x5"]
+    assert [c["ce_score"] for c in record["candidates"]] == [4.0, 3.9, 9.0, 0.0, 8.0, 0.0]
+
+
+def test_candidates_below_the_floor_are_kept(corpus, forum_query):
+    values = {"a0": -2.0, "a1": -3.0, "a2": -3.0, "x0": bd.CE_FN_FLOOR - 0.1, "x1": bd.CE_FN_FLOOR}
+    record = build_query_record(forum_query, [f"x{i}" for i in range(6)], corpus, scorer(corpus, values))
+    assert decided(record, "false_negative") == ["x1"]
+    assert ids(record, "hard_retrieved") == ["x0", "x2", "x3"]
+
+
+def test_questions_are_capped_and_never_false_negatives(corpus, forum_query):
+    values = {"a0": 1.0, "y0": 9.0, "y1": 9.0, "y2": -5.0}
+    ranking = ["y0", "y1", "x0", "y2", "x1", "x2"]
+    record = build_query_record(forum_query, ranking, corpus, scorer(corpus, values))
+    assert bd.N_HARD_NEG_MAX_QUESTIONS == 1
+    assert ids(record, "hard_retrieved") == ["y0", "x0", "x1"]
+    assert decided(record, "question_cap") == ["y1", "y2"]
+    assert decided(record, "false_negative") == []
+
+
+def test_question_cap_holds_when_candidates_run_out(corpus, forum_query):
+    record = build_query_record(forum_query, ["y0", "y1", "x0", "y2"], corpus, scorer(corpus, {}))
+    assert ids(record, "hard_retrieved") == ["y0", "x0"]
+
+
+def test_auc_and_question_share():
+    rows = [("positive", "accepted_answer", 2.0), ("positive", "accepted_answer", 4.0),
+            ("hard_retrieved", "question", 3.0), ("hard_retrieved", "other_answer", 1.0),
+            ("same_thread_question", "question", 5.0), ("random", "article", -9.0)]
+    pairs = [{"pair_type": t, "chunk_role": r, "ce_score": s, "label": int(t == "positive")} for t, r, s in rows]
+    assert bd.cross_encoder_auc(pairs) == {
+        "all": 0.625, "without_same_thread_question": 0.833,
+        "hard_retrieved": 0.75, "same_thread_question": 0.0, "random": 1.0,
+    }
+    assert bd.question_share(pairs[2:]) == {"hard_retrieved": 50.0, "all": 50.0}
 
 
 def test_positive_kept_when_not_retrieved(corpus, synthetic_query):
