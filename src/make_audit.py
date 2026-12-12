@@ -6,7 +6,7 @@ import json
 import random
 
 from src.audit_io import read_annotations
-from src.config import AUDIT_KEY_PATH, AUDIT_N, AUDIT_PATH, PAIRS_DIR, SEED
+from src.config import AUDIT_EXCLUDED_PAIRS, AUDIT_KEY_PATH, AUDIT_N, AUDIT_PATH, PAIRS_DIR, SEED
 
 STRATA = {"positive": 1 / 3, "hard_retrieved": 1 / 3, "same_thread_question": 1 / 6, "random": 1 / 6}
 
@@ -36,7 +36,8 @@ def main(force: bool) -> None:
             print(f"{AUDIT_PATH.name} exists, skipping (use --force to redraw)")
             return
     with (PAIRS_DIR / "train.jsonl").open(encoding="utf-8") as f:
-        sample = draw_sample([json.loads(line) for line in f], AUDIT_N)
+        pairs = [json.loads(line) for line in f]
+    sample = draw_sample([p for p in pairs if p["pair_id"] not in AUDIT_EXCLUDED_PAIRS], AUDIT_N)
     with AUDIT_PATH.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["pair_id", "query", "chunk_text", "human_label", "comment"])
