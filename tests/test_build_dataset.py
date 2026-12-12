@@ -91,6 +91,17 @@ def test_questions_are_capped_and_never_false_negatives(corpus, forum_query):
     assert decided(record, "false_negative") == []
 
 
+def test_duplicate_texts_and_copies_of_a_positive_are_skipped(corpus, forum_query):
+    answer = "standardize each feature by removing the mean and dividing by the standard deviation"
+    corpus.chunks["a0"]["text"] = answer
+    corpus.chunks["x0"]["text"] = f"As explained elsewhere, {answer} of the column."
+    corpus.chunks["x2"]["text"] = corpus.chunks["x1"]["text"].upper().replace(" ", "\n")
+    record = build_query_record(forum_query, [f"x{i}" for i in range(6)], corpus, scorer(corpus, {}))
+    assert decided(record, "positive_copy") == ["x0"]
+    assert decided(record, "duplicate_text") == ["x2"]
+    assert ids(record, "hard_retrieved") == ["x1", "x3", "x4"]
+
+
 def test_question_cap_holds_when_candidates_run_out(corpus, forum_query):
     record = build_query_record(forum_query, ["y0", "y1", "x0", "y2"], corpus, scorer(corpus, {}))
     assert ids(record, "hard_retrieved") == ["y0", "x0"]

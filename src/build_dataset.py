@@ -18,6 +18,8 @@ from src.config import (
     CE_BATCH_SIZE,
     CE_FN_FLOOR,
     CHUNKS_PATH,
+    COPY_MIN_COVERAGE,
+    COPY_NGRAM,
     CROSS_ENCODER_REF,
     MAX_POS_PER_QUERY,
     N_HARD_NEG,
@@ -121,10 +123,33 @@ def random_negatives(query: Query, corpus: Corpus, avoid: set[str], n: int) -> l
     return picked
 
 
-def candidate_decision(is_question: bool, n_questions: int, ce_score: float, best_positive: float) -> str:
+def copies_positive(text: str, positives: list[str]) -> bool:
+    """True if the text contains most word n-grams of a positive, so it holds the same answer."""
+    grams = ngrams(text)
+    return any(p and len(p & grams) / len(p) >= COPY_MIN_COVERAGE for p in map(ngrams, positives))
+
+
+def normalized(text: str) -> str:
+    """Text without case and spacing differences."""
+    return " ".join(text.lower().split())
+
+
+def ngrams(text: str) -> set[tuple[str, ...]]:
+    """Lowercase word n-grams of a text."""
+    words = text.lower().split()
+    return {tuple(words[i:i + COPY_NGRAM]) for i in range(len(words) - COPY_NGRAM + 1)}
+
+
+def candidate_decision(
+    is_question: bool, n_questions: int, ce_score: float, best_positive: float, is_duplicate: bool, is_copy: bool
+) -> str:
     """Keep, skip or remove a candidate; a question holds no answer, so it is never a false negative."""
+    if is_duplicate:
+        return "duplicate_text"
     if is_question:
         return "kept" if n_questions < N_HARD_NEG_MAX_QUESTIONS else "question_cap"
+    if is_copy:
+        return "positive_copy"
     return "false_negative" if ce_score >= max(best_positive, CE_FN_FLOOR) else "kept"
 
 
@@ -148,6 +173,8 @@ def build_query_record(query: Query, ranking: list[str], corpus: Corpus, score: 
     best_positive = max(scores[c] for c in query.positives)
 
     ranks = {c: r for r, c in enumerate(ranking, start=1)}
+    positive_texts = [corpus.chunks[c]["text"] for c in query.positives]
+    used_texts = {normalized(corpus.chunks[c]["text"]) for c in [*query.positives, *same_thread, *randoms]}
     hard: list[str] = []
     examined: list[dict] = []
     n_questions = 0
@@ -156,10 +183,15 @@ def build_query_record(query: Query, ranking: list[str], corpus: Corpus, score: 
             break
         if chunk_id not in scores:
             add_scores(candidates[i:i + N_HARD_NEG - len(hard)])
+        text = corpus.chunks[chunk_id]["text"]
         is_question = corpus.chunks[chunk_id]["role"] == "question"
-        decision = candidate_decision(is_question, n_questions, scores[chunk_id], best_positive)
+        decision = candidate_decision(
+            is_question, n_questions, scores[chunk_id], best_positive,
+            is_duplicate=normalized(text) in used_texts, is_copy=copies_positive(text, positive_texts),
+        )
         if decision == "kept":
             hard.append(chunk_id)
+            used_texts.add(normalized(text))
             n_questions += is_question
         examined.append({"chunk_id": chunk_id, "retrieval_rank": ranks[chunk_id],
                          "ce_score": round(scores[chunk_id], 4), "decision": decision})
@@ -249,6 +281,8 @@ def split_stats(records: list[dict], positive_docs: dict[str, str], split: str, 
             "false_negatives_removed": source_decisions["false_negative"],
             "pct_examined_removed": pct(source_decisions["false_negative"], source_decisions.total()),
             "skipped_by_question_cap": source_decisions["question_cap"],
+            "duplicate_texts_skipped": source_decisions["duplicate_text"],
+            "copies_of_a_positive_removed": source_decisions["positive_copy"],
             "queries_without_hard_negative": source_hard.count(0),
             "queries_with_fewer_hard_negatives": sum(n < N_HARD_NEG for n in source_hard),
             "pct_question_chunks_in_negatives": question_share([p for p in negatives if p["query_source"] == source]),
@@ -331,7 +365,8 @@ def fingerprint(queries: list[Query]) -> dict:
         "queries_sha1": hashlib.sha1(content.encode()).hexdigest(),
         "retrieval_mode": RETRIEVAL_MODE,
         "cross_encoder": CROSS_ENCODER_REF,
-        "params": [NEG_CANDIDATES, N_HARD_NEG, N_HARD_NEG_MAX_QUESTIONS, CE_FN_FLOOR, N_SAME_THREAD_Q_NEG, N_RANDOM_NEG, MAX_POS_PER_QUERY, SEED],
+        "params": [NEG_CANDIDATES, N_HARD_NEG, N_HARD_NEG_MAX_QUESTIONS, CE_FN_FLOOR, COPY_NGRAM, COPY_MIN_COVERAGE,
+                   N_SAME_THREAD_Q_NEG, N_RANDOM_NEG, MAX_POS_PER_QUERY, SEED],
     }
 
 
