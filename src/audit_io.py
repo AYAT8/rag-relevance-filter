@@ -1,17 +1,25 @@
-"""Reading of audit CSV files, including copies re-saved by a spreadsheet."""
+"""Reading of the audit sheet, its key and the LLM judgements."""
 
 import csv
-import io
+import json
 from pathlib import Path
 
 
-def read_annotations(path: Path) -> list[dict]:
-    """Read a CSV saved as UTF-8 or Windows-1252, with commas or semicolons."""
-    raw = path.read_bytes()
-    try:
-        text = raw.decode("utf-8-sig")
-    except UnicodeDecodeError:
-        text = raw.decode("cp1252")
-    header = text.split("\n", 1)[0]
-    delimiter = ";" if header.count(";") > header.count(",") else ","
-    return list(csv.DictReader(io.StringIO(text, newline=""), delimiter=delimiter))
+def read_sheet(path: Path) -> list[dict]:
+    """Rows of an audit CSV file."""
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def read_judgements(path: Path) -> dict[str, dict]:
+    """Judgements by pair id; a truncated last line is ignored."""
+    if not path.exists():
+        return {}
+    judgements = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        judgements[row["pair_id"]] = row
+    return judgements

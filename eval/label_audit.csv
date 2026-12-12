@@ -1,8 +1,8 @@
-﻿pair_id,query,chunk_text,human_label,comment
+﻿pair_id,query,chunk_text
 p_0f2275f930e0,What predictive model to use to impute Gender?,"would result in you almost certainly assigning male to all observations with missing gender. Obviously, this doesn't use a whole lot of information besides the observed frequency of the class, but this method is pretty common and often ""good enough"".
 2) kNN imputation; take the k most closest neighbours (that do not have missing genders) to the observation that you wish to impute gender for. Then, simply treat each of these k neighbours as a committee of ""voters"" who use their own gender as their vote. Weight each vote by how close they are (based off other variables that aren't missing) to the observation with the missing gender value. Whichever gender wins in votes gives you the imputed gender.
-This method to me, is a clear improvement over method 1) and is also quite fast. However, this will require you to center and scale your data (because we are using distances to define ""closeness"") and k is now a tuning parameter which further complicates matters.",,
-p_faa96d3a33ae,Binary Classification,"We know that there are many different types of classification algorithms. But among the different categories of classification algorithms, which algorithms are suitable for binary classification and which are suitable for more classes, and why?",,
+This method to me, is a clear improvement over method 1) and is also quite fast. However, this will require you to center and scale your data (because we are using distances to define ""closeness"") and k is now a tuning parameter which further complicates matters."
+p_faa96d3a33ae,Binary Classification,"We know that there are many different types of classification algorithms. But among the different categories of classification algorithms, which algorithms are suitable for binary classification and which are suitable for more classes, and why?"
 p_127323e0ff22,How does deep learning improve knowledge graph embedding?,"I'm expecting your data in this form (use `melt` to transform the data):
 [CODE]
    type product value
@@ -30,40 +30,40 @@ data =  dfp,
 scales=list(x=list(rot=90, cex= 1 ),y=list(cex=1)),par.strip.text=list(cex=1), origin = 0,  layout= c(5,1),
 ylab=""Channel"", xlab=""Volume"",
 main= ""Matrix Visualization"")
-[/CODE]",,
+[/CODE]"
 p_0c35608c58d3,How to perform a reggression on 3 functions using a Neural Network,"Should my output layer have 1 or 3 neurons?
 The easiest thing to do is to create 3 separate networks, one for each function you want to approximate.
 While it may certainly be beneficial if you combine all 3 outputs into the same model via a multi-task framework, I'd suggest starting off with separate networks, which is more intuitive. Then, if you want to see if combining them under one network improves your performance, you could check out how to create models with multiple outputs in keras.
 Also, should I be using a relu or linear activation function for the output layer?
 Linear, definitely.
 For my metrics, should I use 'accuracy' or 'r2'?
-Accuracy is a metric for classification, not regression. $r^2$ can be used, but for certain problems it isn't very reliable. You could try $r^2$, as well as MSE, MAE, MSLE (MSE of the $log$s of the predicted/actual values), etc.",,
-p_b3dcabcde5bc,Words as features of a neural networks,"I'm new in Machine learning and I'm working on a problem related to text. I know that in ML we can use features as numerical values as input to neural network, but I don't know how to use features as words. In some papers I read that we take features to be n words with some property. I really don't understand how is that possible. Please, if it is not a problem, just to tell me some good papers or textbooks or links where it is explained how to do that.",,
+Accuracy is a metric for classification, not regression. $r^2$ can be used, but for certain problems it isn't very reliable. You could try $r^2$, as well as MSE, MAE, MSLE (MSE of the $log$s of the predicted/actual values), etc."
+p_b3dcabcde5bc,Words as features of a neural networks,"I'm new in Machine learning and I'm working on a problem related to text. I know that in ML we can use features as numerical values as input to neural network, but I don't know how to use features as words. In some papers I read that we take features to be n words with some property. I really don't understand how is that possible. Please, if it is not a problem, just to tell me some good papers or textbooks or links where it is explained how to do that."
 p_60f3d1cfe15f,"Where to find height dataset, or datasets in General","Hi there smart people,
 I am new to data Science and wanted to take my first few steps. Unfortunately I struggle to find datasets or any data at all regarding my topics of interest.
 For example, I wanted to build a simple program that takes a person's height and predicts the likely height of his/her child.
 (greetings from Galton)
 But even for this relatively famous topic I am unable to find data.
 Are there any good websited or something that list a lot of datasets for specific topics? A database of datasets, so to speak.
-I mean, I am on the Internet, it should not be that difficult to find some data ;)",,
+I mean, I am on the Internet, it should not be that difficult to find some data ;)"
 p_a6851f221f25,Processing data stored in Redshift,"We're currently using Redshift as our data warehouse, which we're very happy with. However, we now have a requirement to do machine learning against the data in our warehouse. Given the volume of data involved, ideally I'd want to run the computation in the same location as the data rather than shifting the data around, but this doesn't seem possible with Redshift. I've looked at MADlib, but this is not an option as Redshift does not support UDFs (which MADlib requires). I'm currently looking at shifting the data over to EMR and processing it with the Apache Spark machine learning library (or maybe H20, or Mahout, or whatever). So my questions are:
 - is there a better way?
 - if not, how should I make the data accessible to Spark? The options I've identified so far include: use Sqoop to load it into HDFS, use DBInputFormat, do a Redshift export to S3 and have Spark grab it from there. What are the pros/cons for these different approaches (and any others) when using Spark?
-Note that this is off-line batch learning, but we'd like to be able to do this as quickly as possible so that we can iterate experiments quickly.",,
-p_f0d2ec97fa60,Using Sklearn's predefined split,"Most of the physical laws that govern the dynamics of a system can be described by partial differential equations. For example, the Navier–Stokes equations are a set of partial differential equations derived from the conservation laws (i.e., conservation of mass, momentum, and energy) that govern fluid mechanics. The solution of the Navier–Stokes equations with appropriate initial and boundary conditions allows the quantification of flow dynamics in a precisely defined geometry. However, these equations cannot be solved exactly and therefore numerical methods must be used (such as finite differences, finite elements and finite volumes). In this setting, these governing equations must be solved while accounting for prior assumptions, linearization, and adequate time and space discretization.",,
+Note that this is off-line batch learning, but we'd like to be able to do this as quickly as possible so that we can iterate experiments quickly."
+p_f0d2ec97fa60,Using Sklearn's predefined split,"Most of the physical laws that govern the dynamics of a system can be described by partial differential equations. For example, the Navier–Stokes equations are a set of partial differential equations derived from the conservation laws (i.e., conservation of mass, momentum, and energy) that govern fluid mechanics. The solution of the Navier–Stokes equations with appropriate initial and boundary conditions allows the quantification of flow dynamics in a precisely defined geometry. However, these equations cannot be solved exactly and therefore numerical methods must be used (such as finite differences, finite elements and finite volumes). In this setting, these governing equations must be solved while accounting for prior assumptions, linearization, and adequate time and space discretization."
 p_68071279bedd,Neural Networks for Predictive typing,"Predictive learning is applied to language modelling by training neural networks to predict the next word from preceding context. This training can also produce distributed word representations that help models generalise to word sequences not encountered during training.
-Another application is the computational modelling of language learning, where word-prediction tasks are used to investigate how linguistic structure can be acquired without explicit grammatical labels. The resulting internal representations can reflect grammatical and semantic categories, as well as context-dependent syntactic roles. For example, a cerebellum-inspired recurrent network trained on next-word prediction developed representations from which subject, verb and object roles could be decoded.",,
+Another application is the computational modelling of language learning, where word-prediction tasks are used to investigate how linguistic structure can be acquired without explicit grammatical labels. The resulting internal representations can reflect grammatical and semantic categories, as well as context-dependent syntactic roles. For example, a cerebellum-inspired recurrent network trained on next-word prediction developed representations from which subject, verb and object roles could be decoded."
 p_5c1b654c0569,What are common causes of row-wise leakage in machine learning datasets?,"Row-wise leakage is caused by improper sharing of information between rows of data. Types of row-wise leakage include:
 Premature featurization; leaking from premature featurization before Cross-validation/Train/Test split (must fit min-max scaling/ngrams/etc on only the train split, then transform the test set)
 Duplicate rows between train/validation/test (for example, oversampling a dataset to pad its size before splitting; or, different rotations/augmentations of a single image; bootstrap sampling before splitting; or duplicating rows to up sample the minority class)
 Non-independent and identically distributed random (non-IID) data
 Time leakage (for example, splitting a time-series dataset randomly instead of newer data in test set using a train/test split or rolling-origin cross-validation)
-Group leakage—not including a grouping split column (for example, Andrew Ng's group had 100k x-rays of 30k patients, meaning ~3 images per patient. The paper used random splitting instead of ensuring that all images of a patient were in the same split. Hence the model partially memorized the patients instead of learning to recognize pneumonia in chest x-rays.)",,
+Group leakage—not including a grouping split column (for example, Andrew Ng's group had 100k x-rays of 30k patients, meaning ~3 images per patient. The paper used random splitting instead of ensuring that all images of a patient were in the same split. Hence the model partially memorized the patients instead of learning to recognize pneumonia in chest x-rays.)"
 p_55f8bf7ceea2,How does tilted empirical risk minimization adjust the weight of data points?,"Training/learning involves adjusting the weights of the network to improve the accuracy of the result. NNs typically require vast numbers of sample inputs (far more than biological brains) to achieve a given level of function. This is done by minimizing the observed errors among sample observations. Training takes place before a network is deployed, and (unlike brains) does not continue thereafter. Instead, the network may be retrained from scratch as more sample data becomes available.
-Empirical risk minimization adjusts node and link weights to minimize the difference (empirical risk), between the predicted output and the known values in the training samples. A defined loss function measures the degree of error. Backpropagation spreads the error (adjusts the weights) from the output nodes across the network to the input nodes. The intent is to allow the network to process data that is not included in the training samples.",,
+Empirical risk minimization adjusts node and link weights to minimize the difference (empirical risk), between the predicted output and the known values in the training samples. A defined loss function measures the degree of error. Backpropagation spreads the error (adjusts the weights) from the output nodes across the network to the input nodes. The intent is to allow the network to process data that is not included in the training samples."
 p_53e5da1f8c3a,Recurrent Neural Net (LSTM) batch size and input,"I am working in Keras to build LSTM models. I understand that setting STATEFUL=FALSE means that the different batches are treated as independent when training the model.
 Suppose I want to build a model that uses 6 weeks of hourly temperature observations in order to predict tomorrow's 24 hourly temperatures. I have been using a batch size of 24, meaning each day of training data gets used independently by the LSTM when training. But this means that I am not allowing the RNN to pick up longer correlations across days, and only within days, correct? So should I instead be using a batch size of 6*7*24=168? Would this larger batch size allow for the LSTM to pick up longer range correlations across the 6 week training period?
-Secondly, I have been using the previous day's observations $y_{(t-24)}$ as predictors for the current day's temperature (at the same time period) $y_t$. Is this a valid approach, or is this redundant with the long term correlations that the LSTM will be looking for?",,
+Secondly, I have been using the previous day's observations $y_{(t-24)}$ as predictors for the current day's temperature (at the same time period) $y_t$. Is this a valid approach, or is this redundant with the long term correlations that the LSTM will be looking for?"
 p_e62eebfd78ab,Tokenisation with Spacy - how to get tokens to the left/right of token,"the `token.lefts` and `token.rights` attributes return a generator of the immediate children of the word, in the syntactic dependency parse. It does not just return the tokens on the left and right of the given token.
 see :
 If you want the adjacent tokens for a doc, you can do :
@@ -71,17 +71,17 @@ If you want the adjacent tokens for a doc, you can do :
 for i in range(len(doc))[1:-1]:
     print(doc[i-1], doc[i+1])
 [/CODE]
-It will print the adjacent tokens for all tokens of the doc, starting at the 2nd token and finishing at the penultimate one.",,
+It will print the adjacent tokens for all tokens of the doc, starting at the 2nd token and finishing at the penultimate one."
 p_1e89709af071,Hashing Trick - what actually happens,"A hash function takes an input, performs a set of complex operations and then produces an output. For my purposes the output from the function will always be the same for any given input.
 I remember reading long, long ago that neural networks can in theory (assuming infinitely large network) reproduce any algorithm - therefore it stands to reason that a theoretical neural network could replicate a hash function. That all being said, I did a search for such a neural network (just with Google) and I couldn't find anything quite as pure as I've described (possibly because hashing inputs has seen some popularity).
-If we limit our scope to looking at cryptographic hashes only and assume we can train using input/output pairs is it reasonable to train a network for this?",,
+If we limit our scope to looking at cryptographic hashes only and assume we can train using input/output pairs is it reasonable to train a network for this?"
 p_26cf6e52f376,Using K-fold cross-validation in Keras on the data of my model,"to know which performs better with your dataset, k-fold cross validation works great. You can know the validation errors on the k-validation performances and choose the better model based on that. This is generally the purpose for k-fold cross validation.
-Coming to just one model and if you are checking with k-fold cross-validation, you can get an approximate of errors of test data, but `when you are actually training it finally, you can use the complete training data`.(Because it is assumed here that the whole data will together perform better than a part of it.It might not be the case sometimes, but this is the general assumption.)",,
-p_ed566b070f9b,What contradiction arises when a sample subsumes both characteristic samples?,Bias is mainly how much error is there which can be caused due to empty fields or Nan values and under fitting will usually be caused if our training data will not have too much information which can help to train our model properly . A sample is biased if individuals or groups from the data are not represented in the sample as mentioned above. These are all related with statistics.,,
+Coming to just one model and if you are checking with k-fold cross-validation, you can get an approximate of errors of test data, but `when you are actually training it finally, you can use the complete training data`.(Because it is assumed here that the whole data will together perform better than a part of it.It might not be the case sometimes, but this is the general assumption.)"
+p_ed4dff4ce555,What does it mean for a model to learn a class of functions from positive data?,"Neural network models can be viewed as defining a function that takes an input (observation) and produces an output (decision) f:X→Y or a distribution over X or both X and Y. Sometimes models are intimately associated with a particular learning rule. A common use of the phrase ""ANN model"" is really the definition of a class of such functions (where members of the class are obtained by varying parameters, connection weights, or specifics of the architecture such as the number of neurons, number of layers or their connectivity)."
 p_202a671148b2,The Bias-Variance Trade-Off,"The manifold hypothesis posits that many high-dimensional data sets that occur in the real world actually lie along low-dimensional latent manifolds inside that high-dimensional space. As a consequence of the manifold hypothesis, many data sets that appear to initially require many variables to describe, can actually be described by a comparatively small number of variables, linked to the local coordinate system of the underlying manifold. It is suggested that this principle underpins the effectiveness of machine learning algorithms in describing high-dimensional data sets by considering a few common features.
 The manifold hypothesis is related to the effectiveness of nonlinear dimensionality reduction techniques in machine learning. Many techniques of dimensional reduction make the assumption that data lies along a low-dimensional submanifold, such as manifold sculpting, manifold alignment, and manifold regularization. These techniques assume either local or global structure.
 The major implications of this hypothesis is that
-Machine learning models only have to fit relatively simple, low-dimensional, highly structured subspaces within their potential input space (latent manifolds).",,
+Machine learning models only have to fit relatively simple, low-dimensional, highly structured subspaces within their potential input space (latent manifolds)."
 p_5281b52dba06,Multivariate Time-Series forecasting using LSTM,"What you could try to do is the following (pseudocode ahead):
 [CODE]
 input_past_24 = Input(shape=(24,5))
@@ -94,22 +94,17 @@ model.compile(some_args)
 model.fit([data_from_past_days,data_today],expected_pollution, some_other_args...)
 [/CODE]
 Above, the crucial point is to concatenate the output of the `LSTM` layer with the input of the day, before sending this to a final `Dense` layer for the final prediction.
-For extra details, you may want to check Keras' Guide to the functional API.",,
+For extra details, you may want to check Keras' Guide to the functional API."
 p_0b601adce0d8,Unigram tokenizer: how does it work?,"obtain a smaller vocabulary. The base vocabulary could for instance correspond to all pre-tokenized words and the most common substrings. Unigram is not used directly for any of the models in the transformers, but it’s used in conjunction with SentencePiece.
-At each training step, the Unigram algorithm defines a loss (often defined as the log-likelihood) over the training data given the current vocabulary and a unigram language model. Then, for each symbol in the vocabulary, the algorithm computes how much the overall loss would increase if the symbol was to be removed from the vocabulary. Unigram then removes p (with p usually being 10% or 20%) percent of the symbols whose loss increase is the lowest, i.e. those symbols that least affect the overall loss over the training data. This process is repeated until the vocabulary has reached the desired size. The Unigram algorithm always keeps the base characters so that any word can be tokenized.",,
+At each training step, the Unigram algorithm defines a loss (often defined as the log-likelihood) over the training data given the current vocabulary and a unigram language model. Then, for each symbol in the vocabulary, the algorithm computes how much the overall loss would increase if the symbol was to be removed from the vocabulary. Unigram then removes p (with p usually being 10% or 20%) percent of the symbols whose loss increase is the lowest, i.e. those symbols that least affect the overall loss over the training data. This process is repeated until the vocabulary has reached the desired size. The Unigram algorithm always keeps the base characters so that any word can be tokenized."
 p_9dcba3ed5f44,How does variational dropout differ from standard dropout?,"The reparameterization trick has been applied to reduce the variance in dropout, a regularization technique in neural networks. The original dropout can be reparameterized with Bernoulli distributions:y=(W⊙ϵ)x,ϵij∼Bernoulli(αij)where W is the weight matrix, x is the input, and αij are the (fixed) dropout rates.
-More generally, other distributions can be used than the Bernoulli distribution, such as the gaussian noise:yi=μi+σi⊙ϵi,ϵi∼𝒩(0,I)where μi=𝐦i⊤x and σi2=𝐯i⊤x2, with 𝐦i and 𝐯i being the mean and variance of the i-th output neuron. The reparameterization trick can be applied to all such cases, resulting in the variational dropout method.",,
-p_78ca81edcd73,What advantage do kernel methods have over traditional feature maps?,"SVM is a powerful classifier. It has some nice advantages (which I guess were responsible for its popularity)... These are:
-- Efficiency: Only the support vectors play a role in determining the classification boundary. All other points from the training set needn't be stored in memory.
-- The so-called power of kernels: With appropriate kernels you can transform feature space into a higher dimension so that it becomes linearly separable. The notion of kernels work with arbitrary objects on which you can define some notion of similarity with the help of inner products... and hence SVMs can classify arbitrary objects such as trees, graphs etc.
-There are some significant disadvantages as well.
-- Parameter sensitivity: The performance is highly sensitive to the choice of the regularization parameter C, which allows some variance in the model.
-- Extra parameter for the Gaussian kernel: The radius of the Gaussian kernel can have a significant impact on classifier accuracy. Typically a grid search has to be conducted to find optimal parameters. LibSVM has a support for grid search.",,
+More generally, other distributions can be used than the Bernoulli distribution, such as the gaussian noise:yi=μi+σi⊙ϵi,ϵi∼𝒩(0,I)where μi=𝐦i⊤x and σi2=𝐯i⊤x2, with 𝐦i and 𝐯i being the mean and variance of the i-th output neuron. The reparameterization trick can be applied to all such cases, resulting in the variational dropout method."
+p_78c5bbd2143e,How are boosted decision stumps different from a decision tree?,"Figure 6 in the original paper demonstrates that ADTrees are typically as robust as boosted decision trees and boosted decision stumps. Typically, equivalent accuracy can be achieved with a much simpler tree structure than recursive partitioning algorithms."
 p_bb1ea21911fb,Solving classification task with deep network,"If you are using two hidden layers, it may mean that your data is not linearly separable. If you just use one unit in a single hidden layer then you can claim that your data is linearly separable, which in your case you may say that there exist a hyper-plane that separates your data linearly.
-As the answer to your question, yes. It is possible to reduce the amount of error by adding layers or adding extra units to the current architecture but there are some points that are necessary to be considered.",,
+As the answer to your question, yes. It is possible to reduce the amount of error by adding layers or adding extra units to the current architecture but there are some points that are necessary to be considered."
 p_68f4ef06545c,how to update column in data frame based on condition,"How to update column IsLCap column in dataframe based on Lvalue column whether it is capitilized or not.
 df.loc[df.Lvalue.istitle(), 'IsLCap'] = 1 # need to be corrected
-getting an error -AttributeError: 'Series' object has no attribute 'istitle'",,
+getting an error -AttributeError: 'Series' object has no attribute 'istitle'"
 p_950bf14f1f6e,Benefits of stochastic gradient descent besides speed/overhead and their optimization,"Works fine for me:
 [CODE]
 import sklearn
@@ -119,7 +114,7 @@ X, y = load_diabetes(return_X_y=True)
 print('The scikit-learn version is {}.'.format(sklearn.__version__))
 The scikit-learn version is 0.20.3.
 [/CODE]
-See docs and example.",,
+See docs and example."
 p_c0521339cdf7,OOB decision function doesn't match prediction in scikit-learn RandomForest,"Issue 1:
 I am confused by the description of LightGBM regarding the way the tree is expanded.
 They state:
@@ -133,32 +128,26 @@ LightGBM grows tree by leaf-wise (best-first).It will choose the leaf with max d
 leaf, leaf-wise algorithm can reduce more loss than level-wise algorithm.
 Question 2: Is it correct to say that level-wise growth trees will have equal depth for all leaves?
 Questions 3: If Question 2 is not correct, then the trees from level-wise and leaf-wise growth will look the same at the end of the traversal (without pruning etc). Is it a correct statement?
-Questions 4: If question 3 is correct, how can ""leaf-wise algorithm can reduce more loss than level-wise algorithm""? Does it have to do with the post-pruning algorithm?",,
-p_f7480a7a9914,How does EfficientNet's compound scaling work to improve neural network efficiency?,"The fully connected structure that gives MLPs their flexibility also introduces inefficiencies for certain data types.
-Because every neuron connects to every neuron in adjacent layers, the number of parameters scales quadratically with layer dimensions—a layer connecting n inputs to m outputs requires n×m weights plus bias terms.
-For high-dimensional inputs such as images, this scaling becomes prohibitively expensive and increases the risk of overfitting, particularly when training data is limited.
-Architectures like convolutional neural networks address this through weight sharing and local receptive fields, significantly reducing parameter counts for spatially structured data.
-MLPs lack the inductive biases that allow specialized architectures to learn efficiently from limited data.
-They treat input features as independent of one another, ignoring spatial relationships that convolutional neural networks exploit through local connectivity and translation invariance.
-Similarly, MLPs process fixed-size inputs without internal mechanisms for handling variable-length sequences or temporal dependencies, unlike recurrent neural networks or Transformers.
-Consequently, MLPs must learn structural regularities entirely from training examples, requiring substantially more data to achieve comparable performance on tasks where such structure exists.",,
+Questions 4: If question 3 is correct, how can ""leaf-wise algorithm can reduce more loss than level-wise algorithm""? Does it have to do with the post-pruning algorithm?"
+p_f746c27c043f,How to add a new category to a deep learning model?,"When I comes to adding a new output, you need only to retrain the last layer, it's called transfer learning. And pretty good example of that is retraining the last layer of one of the inception modules of google (Originally trained on the ImageNet dataset) to classify flowers. You can find the example on the website of Tensorflow.
+When it comes to adding and input neuron, i never encountered anything of the sort to be honest."
 p_3cd7f1b4eb4c,Semi-gradient TD(0) Choosing an Action,"2) If yes to 1), how do I choose an action?
-Well it was a no, but you could use the control version of TD(0). Then you have the problem of using your state value function to figure out the policy. The rule here is that to use state values you need to use a model of the environment. Specifically you need to be able to predict the next state and immediate reward given the current state and action. In the book, this is usually represented by the transition function $p(s′,r|s,a)$ which gives the probability of each possible successor state and reward. In a fully deterministic game, the probability is just 1.0 for one target state and reward caused by each action. In your case you have new rocks appearing randomly at the top. To be complete you would probably have to model this in detail (which would be painfully slow). However, given the very low influence of this top row, and how little planning the agent can do to deal with it, I'd be tempted to just sample it.",,
+Well it was a no, but you could use the control version of TD(0). Then you have the problem of using your state value function to figure out the policy. The rule here is that to use state values you need to use a model of the environment. Specifically you need to be able to predict the next state and immediate reward given the current state and action. In the book, this is usually represented by the transition function $p(s′,r|s,a)$ which gives the probability of each possible successor state and reward. In a fully deterministic game, the probability is just 1.0 for one target state and reward caused by each action. In your case you have new rocks appearing randomly at the top. To be complete you would probably have to model this in detail (which would be painfully slow). However, given the very low influence of this top row, and how little planning the agent can do to deal with it, I'd be tempted to just sample it."
 p_2419d6ac0aa7,Use the output of 2 hidden neurons in the last hidden layer of a NN to visualize the result of a 4-class classification task,"I am working on a 4-class classification task using an Artificial Neural Network. My aim is to visualize how well those 4 classes can be separated, moreover how consistent the data coming from each class is and how far they are ""away"" from one another.
 My approach is to use 2 neurons in the last hidden layer and plot the output of the neurons in a scatterplot. However my current output usually looks like this where the different colors stand for the actual classes the data is coming from:
 Obviously this is not very useful. First of all I was hoping that the points would not all be all along the same line and second of all I am not sure if this can even be interpreted in the way that I want.
-I am using the neuralnet package in R to train the network using linear output. I am guessing that if this approach can work the choice of activation function would be crucial.",,
+I am using the neuralnet package in R to train the network using linear output. I am guessing that if this approach can work the choice of activation function would be crucial."
 p_752b6fdd2250,What distinguishes a meta-analysis from a network meta-analysis?,"subsets using the in-sample error rates, the best performance will occur when all 20 features are used. However under cross-validation, the model with the best fit will generally include only a subset of the features that are deemed truly informative.
-A recent development in medical statistics is its use in meta-analysis. It forms the basis of the validation statistic, Vn which is used to test the statistical validity of meta-analysis summary estimates. It has also been used in a more conventional sense in meta-analysis to estimate the likely prediction error of meta-analysis results.",,
-p_5b3a1ea05c22,What are key cognitive capabilities in robotic information processing?,"Cognitive robotics views human or animal cognition as a starting point for the development of robotic information processing, as opposed to more traditional artificial intelligence techniques. Target robotic cognitive capabilities include perception processing, attention allocation, anticipation, planning, complex motor coordination, reasoning about other agents and perhaps even about their own mental states. Robotic cognition embodies the behavior of intelligent agents in the physical world (or a virtual world, in the case of simulated cognitive robotics). Ultimately, the robot must be able to act in the real world.",,
+A recent development in medical statistics is its use in meta-analysis. It forms the basis of the validation statistic, Vn which is used to test the statistical validity of meta-analysis summary estimates. It has also been used in a more conventional sense in meta-analysis to estimate the likely prediction error of meta-analysis results."
+p_5b3a1ea05c22,What are key cognitive capabilities in robotic information processing?,"Cognitive robotics views human or animal cognition as a starting point for the development of robotic information processing, as opposed to more traditional artificial intelligence techniques. Target robotic cognitive capabilities include perception processing, attention allocation, anticipation, planning, complex motor coordination, reasoning about other agents and perhaps even about their own mental states. Robotic cognition embodies the behavior of intelligent agents in the physical world (or a virtual world, in the case of simulated cognitive robotics). Ultimately, the robot must be able to act in the real world."
 p_f7e1fb7c4cd2,Interpretable xgboost - Calculate cover feature importance,"A more detailed explanation of cover can be found in the code
 cover: the sum of second order gradient of training data classified to the leaf, if it is square loss, this simply corresponds to the number of instances in that branch. Deeper in the tree a node is, lower this metric will be
 You can find this here: cover definition in the code
-This basically mean that for each split the second order gradient of the specified loss is computed (per sample). Then this number is scaled by the number of samples.",,
+This basically mean that for each split the second order gradient of the specified loss is computed (per sample). Then this number is scaled by the number of samples."
 p_42d10d149140,In RNNs why do networks always use the last output vs the last input?,"That would work if the Markov Assumption was in place here (i.e. the last state was enough to determine the new state).
 However, that is exactly what RNNs try to break. RNNs try to encode the whole history of inputs and predictions to determine the next output.
 So in the formula, the $h_{t-1}$ is the last output, but it is a hidden state which encodes all the previous inputs, outputs, and calculations. So when you have new information coming in (i.e. $x_t$), your model can make use of all the history and the new input to determine the new input.
-The same applies to LSTM, you are working with a sequence that the new output depends not only on the last input but on more things from the past, and this information is encoded in $h_{t-1}$.",,
+The same applies to LSTM, you are working with a sequence that the new output depends not only on the last input but on more things from the past, and this information is encoded in $h_{t-1}$."
 p_23492031bcce,Intuition behind PCA eigenvectors,"The direction of optimal (maximal) variance is a solution to the eigenvalue problem of $\Sigma_x$. Assuming that we found a normalized eigenvector $\vec{e}_b$, it is easy to interpret the eigenvalue $\lambda$ $$ \vec{e}_b^{T} \Sigma_x \vec{e}_b = \lambda = \sigma_b^{2} $$
 So, to summarize:
 -
@@ -168,13 +157,13 @@ the direction of maximal variance is a normalized eigenvector of the covariance 
 -
 the eigenvalues are the variances along the direction of the eigenvectors
 This means, that the problem of finding the direction of maximal variance reduces to finding the eigenvector corresponding to the maximal eigenvalue. This is about as intuitive as it gets, I believe.
-(I skipped the part where we need to show that all eigenvalues are non-negative and thus can be interpreted as variances, but this follows from $\Sigma_x$ being positive semi-definit.)",,
-p_e75c2ec5e759,XGBoost - Imputing Vs keeping NaN,"`xgboost` usually performs better after one-hot encoding. Otherwise, it will treat your categorical variables as numerical variables.
-But most other tree packages support categorical variables; in other words, they support rules such as: `If(Car = Mercedes).`
-Again, `xgboost`, unfortunately, does not. Therefore, you must convert your categorical variables to binary variables so that it can do: `If(Car[Mercedes] >= 0.5).`",,
+(I skipped the part where we need to show that all eigenvalues are non-negative and thus can be interpreted as variances, but this follows from $\Sigma_x$ being positive semi-definit.)"
+p_e75c284daddd,Difference between Validation data and Testing data?,"Thanks for the answers. I consulted it with some more people and I think that I have settled for an explanation that makes sense for me:
+The truth is that although the ""test dataset"" can be used to select the model as I do, it is not a ""test dataset"" in it's true meaning. Since I am using the dataset to select a model, the score is no longer unbiased and so it no longer represents the true accuracy, but instead an unbiased relative score between multiple models. I shouldn't call it a ""test dataset"" then, because it does not show the real final accuracy. It could perhaps be called ""validation 2 dataset"".
+TLDR: ""Test dataset"" works to select a model, but I should not call it ""test dataset"" because it shows relative scores instead of the true final model accuracy."
 p_2ad66084d515,Time Series Data Multi-Class Classification,"Your time intervals seem irregular. For most examples of time series, we have observations at fixed intervals, such as GDP every quarter. You can instead just create a regular machine learning model. If you think there is some sort of time component where you would not want January data to make predictions for November data, then you can manually create your cross validation partitions instead of creating them randomly.
 However, you are predicting 1, 2, or 3 based on low, medium, or high DaysInDuration. A classifier would not know that low and high are farther apart than low and medium. You can instead create a regression model that predicts DaysInDuration as your target feature. Once you have your prediction (e.g. 31), you can act accordingly whether the predictions is low, medium, or high.
-Finally, you wouldn't be able to use DaysInDuration as a feature to predict the Classification_Label because it would give you the perfect answer every time. That would be target leakage.",,
+Finally, you wouldn't be able to use DaysInDuration as a feature to predict the Classification_Label because it would give you the perfect answer every time. That would be target leakage."
 p_f5f5bedb9341,What is noise-tolerant learning?,"I was reading this paper and came across the below paragraph. Can you please help me understand what does the highlighted term `noise-tolerant learning` or `noisy-labeled training data` mean with a simple example and how is it useful when we don't have labels in our dataset etc? I am learning ML and your inputs would be helpful
 To address the scarcity of labeled training data, Chen et al used
 active learning to intelligently select training samples for labeling,
@@ -185,7 +174,7 @@ using an imperfect heuristic rather than by manual review.17–22 The
 intuition is that noise-tolerant classifiers trained on imperfectly
 labeled data will abstract higher order properties of the phenotype
 beyond the original labeling heuristic (so-called “noise-tolerant
-learning”23).",,
+learning”23)."
 p_0bea71edd554,What does the design matrix look like for simple linear regression with seven observations?,"In some models (standard linear regression, in particular), the equations for each of the data points i = 1, ..., n are stacked together and written in vector form as
 𝐲=𝐗𝜷+𝜺,
 where
@@ -193,7 +182,7 @@ where
 The matrix X is known as the design matrix and encodes all known information about the independent variables. The variables εi are random variables, which in standard linear regression are distributed according to a standard normal distribution; they express the influence of any unknown factors on the outcome.
 This makes it possible to find optimal coefficients through the method of least squares using simple matrix operations. In particular, the optimal coefficients 𝜷̂ as estimated by least squares can be written as follows:
 𝜷̂=(XTX)−1XT𝐲.
-The matrix (XTX)−1XT is known as the Moore–Penrose pseudoinverse of X. The use of the matrix inverse in this formula requires that X is of full rank, i.e. there is not perfect multicollinearity among different explanatory variables (i.e. no explanatory variable can be perfectly predicted from the others). In such cases, the singular value decomposition can be used to compute the pseudoinverse.",,
+The matrix (XTX)−1XT is known as the Moore–Penrose pseudoinverse of X. The use of the matrix inverse in this formula requires that X is of full rank, i.e. there is not perfect multicollinearity among different explanatory variables (i.e. no explanatory variable can be perfectly predicted from the others). In such cases, the singular value decomposition can be used to compute the pseudoinverse."
 p_1539b22902d0,How did the Swin Transformer improve object detection accuracy on datasets like COCO?,"I am reading this paper.
 Convolutional Neural Networks define an exceptionally powerful class of models,
 but are still limited by the lack of ability to be spatially invariant to the input data
@@ -206,33 +195,34 @@ itself, without any extra training supervision or modification to the optimisati
 process. We show that the use of spatial transformers results in models which
 learn invariance to translation, scale, rotation and more generic warping, result-
 ing in state-of-the-art performance on several benchmarks, and for a number of
-classes of transformations.",,
+classes of transformations."
 p_4af3ef8a4b6f,neural network for binary classification of xor gate,"otherwise (if you predict y = 0 when y = 1). In the latter case, you are heavily penalising your loss function for extremely wrong predictions. On the other hand, the second function is loss function for y = 0:
 Using similar reasoning, you can get an intuition that this function is being heavily penalised when it predicts y = 1 (and the actual label is y = 0). And vice-versa is true as well.
 The equation @Juan gave is a combination of these two loss functions. Let me unpack that a bit.
 - $\frac{1}{n} \sum\limits_{i=1}^n [y_i \cdot log(\hat{y_i}) + (1-y_i) \cdot log(1-\hat{y_i})$]
 $y_i$ and $(1 - y_i)$ are present to collapse this equation into one of the above functions. Say if y = 1, then $(1 - y_i)$ yields 0 and $log(1-\hat{y_i})$ vanishes. Only $log(\hat{y_i})$ remains (which is actually what we had wanted, considering the graphs listed above).
 The sigma and division by number of training samples is done to convert this loss function into a well-defined cost function (considered over the entire training set at once).
-I hope this helps in better intuition into this logloss function.",,
-p_677ff7a5e6ac,Small amount of training data set for naive Bayes classifier for binary classification,"Actually in machine learning more data equals more accuracy but as you mentioned in the question you had 300 sample dataset.So, the classifier has the little room to decide whom it should select but if you have less number of classes and features you may get better results.When I'm doing my project based on sensor data I used just about 100 sample records from a sensor and it actually predicted very well and got the accuracy of 77 and it has grown once I increased the dataset.but don't train it with the noise like outliers and unwanted features they affect your accuracy a lot",,
-p_6a4a12d662ae,What makes NMF superior to PCA in preserving information especially in astronomical observations?,"t-distributed stochastic neighbor embedding (t-SNE) is widely used. It is one of a family of stochastic neighbor embedding methods. The algorithm computes the probability that pairs of datapoints in the high-dimensional space are related, and then chooses low-dimensional embeddings which produce a similar distribution.",,
+I hope this helps in better intuition into this logloss function."
+p_677ff7a5e6ac,Small amount of training data set for naive Bayes classifier for binary classification,"Actually in machine learning more data equals more accuracy but as you mentioned in the question you had 300 sample dataset.So, the classifier has the little room to decide whom it should select but if you have less number of classes and features you may get better results.When I'm doing my project based on sensor data I used just about 100 sample records from a sensor and it actually predicted very well and got the accuracy of 77 and it has grown once I increased the dataset.but don't train it with the noise like outliers and unwanted features they affect your accuracy a lot"
+p_6a4a12d662ae,What makes NMF superior to PCA in preserving information especially in astronomical observations?,"t-distributed stochastic neighbor embedding (t-SNE) is widely used. It is one of a family of stochastic neighbor embedding methods. The algorithm computes the probability that pairs of datapoints in the high-dimensional space are related, and then chooses low-dimensional embeddings which produce a similar distribution."
 p_e2c477de4228,Is automatic feature detection feasible?,"that is often used for constructing decision trees. Entropy is simply a way of numerically quantifying disorder of a system: For binary classification, it's simple to calculate entropy for every variable, moving the variables which minimize entropy to the top,
-As an example, consider a simple case where a game exists when one must choose between a right and left door, one of which is red, one of which is blue. The color of the door changes from instance to instance (sometime left is red, sometimes right is red), but the prize is always behind the left door. Suppose also that over many trials, both left-right, and red-blue have equal number of people choosing those options. The entropy of the original system (P(prize)=.5, P(!prize)=.5) is 1. Supposing that we select a door based on color, we have:",,
+As an example, consider a simple case where a game exists when one must choose between a right and left door, one of which is red, one of which is blue. The color of the door changes from instance to instance (sometime left is red, sometimes right is red), but the prize is always behind the left door. Suppose also that over many trials, both left-right, and red-blue have equal number of people choosing those options. The entropy of the original system (P(prize)=.5, P(!prize)=.5) is 1. Supposing that we select a door based on color, we have:"
 p_be8e7ac60d34,Should you care about truncation and padding in an LLM even if it has a very large tokenizer.max_length so that truncation will never happen?,"The large number you are seeing is not the maximum length, but the maximum representable integer at that precision. It's there because no maximum length has been set.
 The original GPT-2 has a maximum length of 1024, and german-gpt2 is just a retraining of the original architecture on German text, so it should be the same. Anyway, you can make sure checking `model.config.max_position_embeddings`, which, as per you comments, is also 1024.
-You should indeed care about the truncation. When training, usually you want to use as much text as possible, so normally you split very large text chunks into different samples.",,
+You should indeed care about the truncation. When training, usually you want to use as much text as possible, so normally you split very large text chunks into different samples."
 p_aef593460ab7,Why might the Working-Hotelling approach be preferred over Bonferroni for large-scale comparisons?,"The Working–Hotelling approach may give tighter or looser confidence limits compared to the Bonferroni correction. In general, for small families of statements, the Bonferroni bounds may be tighter, but when the number of estimated values increases, the Working–Hotelling procedure will yield narrower limits. This is because the confidence level of Working–Hotelling–Scheffé bounds is exactly 1−α when all values of the independent variables, i.e. xi∈ℝ, are considered. Alternatively, from an algebraic perspective, the critical value ±W remains constant as the number estimates of increases, whereas the corresponding values in Bonferonni estimates, ±t1−α/g,df=n−p, will be increasingly divergent as the number g of estimates increases. Therefore, the Working–Hotelling method is more suited for large-scale comparisons, whereas Bonferroni is preferred if only a few mean responses are to be estimated. In practice, both methods are usually used first and the narrower interval chosen.
-Another alternative to the Working–Hotelling–Scheffé band is the Gavarian band, which is used when a confidence band is needed that maintains equal widths at all levels.",,
+Another alternative to the Working–Hotelling–Scheffé band is the Gavarian band, which is used when a confidence band is needed that maintains equal widths at all levels."
 p_196ddfcf62ea,Massive variation in results with tensorflow and keras,"A reference implementation rewritten in Python 3.6 with the PyTorch 0.4.0 library was released by the author under the Apache 2.0 license: deep-image-prior
 A TensorFlow-based implementation written in Python 2 and released under the CC-SA 3.0 license: deep-image-prior-tensorflow
-A Keras-based implementation written in Python 2 and released under the GPLv3: machine_learning_denoising",,
+A Keras-based implementation written in Python 2 and released under the GPLv3: machine_learning_denoising"
 p_8c35515e2a01,What is the definition of Data Scout?,"I am looking for a definition of Data Scout.
-what is the difference between Data Mining and Data Scout?",,
-p_ef6282f8558e,Poor performance of regression model for imbalanced data,"I think what might help you given your problem is Synthetic Minority Over-Sampling Technique for Regression (SMOTER). There is some research on this topic. However, it remains less explored than its classification counterpart, as you have likely encountered.
-I might suggest the paper cited below (and the conference it was presented at depending on how interested you are in understanding it from a research perspective. I really appreciated the introduction of Gaussian noise in generating the synthetic observations.
-If you're more interested in a practical solution, the first author has an R implementation available on her Github page.
-If Python is more of your persuasion, I recently released an entirely Pythonic implementation of the SMOGN algorithm that is now available and currently being unit tested.
-Branco, P., Torgo, L., Ribeiro, R. (2017). ""SMOGN: A Pre-Processing Approach for Imbalanced Regression"". Proceedings of Machine Learning Research, 74:36-50.",,
+what is the difference between Data Mining and Data Scout?"
+p_ef5a813bf1e5,What is the benefit of the exponential function inside softmax?,"Log softmax is
+$$\log(\exp(x)/\sum(\exp(x)))
+=x - \log(\sum(\exp(x))).$$
+Now $\log(\sum(\exp(x))) \approx \max(x)$, since the sum is dominated by the largest entry.
+We see that log softmax is nearly just $x-\max(x)$ which is naturally much faster to compute than anything involving logarithms and exponentials. We are also guaranteed that the output won't be of a vastly different scale than the input.
+Another reason is that when softmax is used with log likelihood loss, we're gonna take the logarithm of the entries anyway."
 p_2dae8c59037c,Question of using gradient descent instead of calculus. I checked previous questions there are still points to clarify,"If I understand correctly, your question is Why do we solve gradient descent problems iteratively rather than setting the derivative to 0 and solving for the weights which minimize the cost function?
 We can't do this (in all but extremely simple problems such as linear regression) because there is no easy closed-form solution when you set the derivative equal to 0.
 Let's take a look at a simple example: let's say you have a 1-layer neural net with no bias and a sigmoid activation function. Your network output is $\hat{y} = \sigma(WX)$. If you use L2 loss, your cost function would be $L = (\sigma(WX) - y)^2$. (For simplicity we'll assume that we're only using a batch size of 1).
@@ -243,17 +233,16 @@ $\begin{eqnarray*}
 &=& 2(\sigma(WX) - y)\sigma'(WX)\frac{d}{dW}(WX)\\
 &=& 2(\sigma(WX) - y)\sigma(WX)(1-\sigma(WX))\frac{d}{dW}(WX)\\
 &=& 2(\sigma(WX) - y)\sigma(WX)(1-\sigma(WX))X\\
-\end{eqnarray*}$",,
-p_0deaf70139fd,Using Mean Squared Error in Gradient Descent,"No, it is exactly the same. Optimizing a function and the same function divided by a constant is equivalent, both in the analytical and the numerical sense. You will get exactly the same optimal parameters.",,
+\end{eqnarray*}$"
+p_0deaf70139fd,Using Mean Squared Error in Gradient Descent,"No, it is exactly the same. Optimizing a function and the same function divided by a constant is equivalent, both in the analytical and the numerical sense. You will get exactly the same optimal parameters."
 p_74e503de7e73,High-level features of a neural network,"be. They may have been sampled from real datasets, then just cropped and arranged into the image. Caveat: I cannot find absolute evidence for the specific image being constructed for illustration only, just I suspect this to be the case.
 It is possible to extract visualisations of features detected by deeper layers. The two common ways to do this are:
 -
 Dataset matching. Finding examples in the dataset which trigger a specific neuron to output a high value. This can be isolated to a crop of the original image, because you know the combined sizes of all the filters and pools that occur before layer you are interested in.
 -
 Optimising the input image. Using gradient ascent, but instead of changing the weights, make a cost function that scores the neuron you want to visualise and keep adjusting the input until
-You can get more information from resources such as this article on feature visualisation.",,
-p_87430a4c0b36,What solution does Dubois and Quafafou propose for the problem of inconsistent data in version space learning?,"In machine learning problems, a major problem that arises is that of overfitting. Because learning is a prediction problem, the goal is not to find a function that most closely fits the (previously observed) data, but to find one that will most accurately predict output from future input. Empirical risk minimization runs this risk of overfitting: finding a function that matches the data exactly but does not predict future output well.
-Overfitting is symptomatic of unstable solutions; a small perturbation in the training set data would cause a large variation in the learned function. It can be shown that if the stability for the solution can be guaranteed, generalization and consistency are guaranteed as well. Regularization can solve the overfitting problem and give the problem stability.",,
+You can get more information from resources such as this article on feature visualisation."
+p_873b872ca573,How does matrix regularization apply in multi-task learning?,"A Matlab package called Multi-Task Learning via StructurAl Regularization (MALSAR) implements the following multi-task learning algorithms: Mean-Regularized Multi-Task Learning, Multi-Task Learning with Joint Feature Selection, Robust Multi-Task Feature Learning, Trace-Norm Regularized Multi-Task Learning, Alternating Structural Optimization, Incoherent Low-Rank and Sparse Learning, Robust Low-Rank Multi-Task Learning, Clustered Multi-Task Learning, Multi-Task Learning with Graph Structures."
 p_a6618500b05d,Difference between subgradient SVM and kernel SVM?,"Pandas is a python library that you will find very useful for these types of tasks.
 Here is a stack overflow post that tells you how to do what you want to accomplish.
 It boils down to three very pythonic lines with a groupby and transformation followed by a drop_duplicates:
@@ -262,29 +251,26 @@ import pandas
 df = pandas.read_csv('csvfile.csv', header = 0)
 df['Total'] = df.groupby(['Name', 'Age'])['Salary'].transform('sum')
 df.drop_duplicates(take_last=True)
-[/CODE]",,
+[/CODE]"
 p_7572c3f77f99,"Multiclass classification with high number of classes, high number of features and small sample size","imagine that the requester really had in mind an image x, but the image is passed through a noisy channel and came out garbled, as y. Image generation is then nothing but inferring which x the requester had in mind.
 In other words, conditional image generation is simply ""translating from a textual language into a pictorial language"". Then, as in noisy-channel model, we use Bayes theorem to get
 p(x|y)∝p(y|x)p(x)
 in other words, if we have a good model of the space of all images, and a good image-to-class translator, we get a class-to-image translator ""for free"". In the equation for backward diffusion, the score ∇ln⁡p(x) can be replaced by
 ∇xln⁡p(x|y)=∇xln⁡p(x)⏟score+∇xln⁡p(y|x)⏟classifier guidance
 where ∇xln⁡p(x) is the score function, trained as previously described, and ∇xln⁡p(y|x) is found by using a differentiable image classifier.
-During the diffusion process, we need to condition on the time, giving∇xtln⁡p(xt|y,t)=∇xtln⁡p(y|xt,t)+∇xtln⁡p(xt|t)Although, usually the classifier model does not depend on time, in which case p(y|xt,t)=p(y|xt).",,
-p_8e40cc2fff9a,"Why is an activation function notated as ""g""?","Activation functions are used to introduce non-linearities in the linear output of the type `w * x + b` in a neural network.
-Which I am able to understand intuitively for the activation functions like sigmoid.
-I understand the advantages of ReLU, which is avoiding dead neurons during backpropagation. However, I am not able to understand why is ReLU used as an activation function if its output is linear?
-Doesn't the whole point of being the activation function get defeated if it won't introduce non-linearity?",,
+During the diffusion process, we need to condition on the time, giving∇xtln⁡p(xt|y,t)=∇xtln⁡p(y|xt,t)+∇xtln⁡p(xt|t)Although, usually the classifier model does not depend on time, in which case p(y|xt,t)=p(y|xt)."
+p_8e406c063366,Why is multi-task learning beneficial for related and under sampled tasks?,"The history of learning vector-valued functions is closely linked to transfer learning- storing knowledge gained while solving one problem and applying it to a different but related problem. The fundamental motivation for transfer learning in the field of machine learning was discussed in a NIPS-95 workshop on “Learning to Learn”, which focused on the need for lifelong machine learning methods that retain and reuse previously learned knowledge. Research on transfer learning has attracted much attention since 1995 in different names: learning to learn, lifelong learning, knowledge transfer, inductive transfer, multitask learning, knowledge consolidation, context-sensitive learning, knowledge-based inductive bias, metalearning, and incremental/cumulative learning. Interest in learning vector-valued functions was particularly sparked by multitask learning, a framework which tries to learn multiple, possibly different tasks simultaneously."
 p_4879873838a6,Why adding combinations of features would increase performance of linear SVM?,"is linearly separable or not. If you observe that you don't have good performance, you can add extra neurons and layers. How? Take a look at How to set the number of neurons and layers in neural networks. Feature Space
 About choosing ML approaches, it is simple to consider the limitations of each algorithm with respect to the feature space. E.g. decision trees are not very good for problems with many features which some of them are numerical features. They may get really big. `SVMs` are not very good for non-linear problems with so many features due to the fact that you have to specify the kernel size. For different regions in the feature space, a single kernel size may not be valuable. To generalize, problems that have very large input space are usually handled using neural networks. If the problem has so many features but they are e.g. binary features or categorical features with a small number of choices, then the problem has smaller feature space, input space, and other ML approaches can be considered.
-Size of Dataset",,
+Size of Dataset"
 p_299d6b46643d,How distribution of data effects model performance?,"Good question. Your interpretation is adequate. Using a logarithmic function reduces the skewness of the target variable. Why does that matter?
 Transforming your target via a logarithmic function linearizes your target. Which is useful for many models which expect linear targets. Scikit-Learn has a page describing this phenomenon:
 Important to note
 If you modify your targets before training, you should apply the inverse transform at the end of your model to compute your ""final"" prediction. That way, your performance metrics can be comparable.
-Intuitively, imagine that you have a very naive model which returns the average target regardless of the input. If your targets are skewed, it means that you will under-/over-shoot for a majority of the predictions. Because of this, the range of your error will be greater, which worsens scores such as the Mean Absolute or Relative Error (MAE/MSE). By normalizing your targets, you reduce the range of your error, which ultimately should improve your model directly.",,
-p_965cd9f1c52c,Multivariate VAR model: ValueError: x already contains a constant,"I used to solve the value error:
-`model = svm.SVR().fit(np.transpose(np.matrix(df['Dates'])),np.transpose(np.matrix(df['sie'])))`
-More Info:",,
+Intuitively, imagine that you have a very naive model which returns the average target regardless of the input. If your targets are skewed, it means that you will under-/over-shoot for a majority of the predictions. Because of this, the range of your error will be greater, which worsens scores such as the Mean Absolute or Relative Error (MAE/MSE). By normalizing your targets, you reduce the range of your error, which ultimately should improve your model directly."
+p_96575ae6663e,What are some applications of TMLE in observational studies?,"as special cases where linear hidden nodes are used in ELM. From 2015 to 2017, an increased focus has been placed on hierarchical implementations of ELM. Additionally since 2011, significant biological studies have been made that support certain ELM theories.
+From 2017 onwards, to overcome low-convergence problem during training LU decomposition, Hessenberg decomposition and QR decomposition based approaches with regularization have begun to attract attention
+In 2017, Google Scholar Blog published a list of ""Classic Papers: Articles That Have Stood The Test of Time"". Among these are two papers written about ELM which are shown in studies 2 and 7 from the ""List of 10 classic AI papers from 2006""."
 p_8447a40e1f36,What are some ways automation improves construction efficiency?,"I have been reading several papers, articles and blog posts about RNNs (LSTM specifically) and how we can use them to do time series prediction. In almost all examples and codes I have found, the problem is defined as finding the next `x` values of a time series based on previous data. What I am trying to solve is the following:
 - Assuming We have `t` values of a time series, what would be its value at time `t+1`?
 So using different LSTM packages (deeplearning4j, keras, ...) that are out there, here is what I am doing right now:
@@ -296,41 +282,39 @@ t_3,t_4
 -
 The next step is to use for example `t_4` as input and expect `t_5` as output then use `t_5` as input and expect `t_6` as output and so on.
 -
-When done with prediction, I use `t_5,t_6` to update my model.",,
+When done with prediction, I use `t_5,t_6` to update my model."
 p_36f0682f852c,"Setting ""missing"" distance values to zero when training a neural network","Not sure if missing values is the right name to use here. I want to train a DNN on data given by a sensor. The sensor gives the (x,y) coordinates of the founded objects. The sensor can keep track of up to 32 objects at once. If the sensor can't find 32 objects (which is always the case) it sets the x and y coordinates of the objects not found to zero. Could there be a problem training a neural network on this kind of data? The sensor is set on a car, the objects are other cars and the networks job is to predict the next move.
 Another problem is that when the sensor finds a new object, already existing/found object might change id. Any tips on that? I am thinking about making randomly permute the indices of the object since that should not make any difference?
-Are there any standard solutions to these kind of problems? Especially Setting the distance of non existing objects to zero.",,
-p_8c6827ba41b3,How to structure data and model for multiclass classification in SVM?,"See the svm documentation here. It does support multiclass problem. The only thing is that your y should be like this [0, 1, 2, 3]. If you do not use one-hot encoding and use the y label as it is, it might work.",,
-p_29f036e421f7,What does the Hoshen–Kopelman algorithm do specifically?,"The Hoshen–Kopelman algorithm is a simple and efficient algorithm for labeling clusters on a grid, where the grid is a regular network of cells, with the cells being either occupied or unoccupied. This algorithm is based on a well-known union-finding algorithm. The algorithm was originally described by Joseph Hoshen and Raoul Kopelman in their 1976 paper ""Percolation and Cluster Distribution. I. Cluster Multiple Labeling Technique and Critical Concentration Algorithm"".",,
+Are there any standard solutions to these kind of problems? Especially Setting the distance of non existing objects to zero."
+p_8c6827ba41b3,How to structure data and model for multiclass classification in SVM?,"See the svm documentation here. It does support multiclass problem. The only thing is that your y should be like this [0, 1, 2, 3]. If you do not use one-hot encoding and use the y label as it is, it might work."
+p_29f036e421f7,What does the Hoshen–Kopelman algorithm do specifically?,"The Hoshen–Kopelman algorithm is a simple and efficient algorithm for labeling clusters on a grid, where the grid is a regular network of cells, with the cells being either occupied or unoccupied. This algorithm is based on a well-known union-finding algorithm. The algorithm was originally described by Joseph Hoshen and Raoul Kopelman in their 1976 paper ""Percolation and Cluster Distribution. I. Cluster Multiple Labeling Technique and Critical Concentration Algorithm""."
 p_5bd36ba918db,Can ridge regression be used for feature selection?,"Personally, I like to divide feature selection in two:
 - unsupervised feature selection
 - supervised feature selection
 Unsupervised feature selection are things like clustering or PCA where you select the least redundant range of features (or create features with little redundancy). Supervised feature selection are things like Lasso where you select the features with most predictive power.
 I personally usually prefer what I call supervised feature selection. So, when using a linear regression, I would select features based on Lasso. Similar methods exist to induce sparseness in neural networks.
-But indeed, I don't see how I would go about doing that in a method using kernels, so you are probably better off using what I call unsupervised feature selection.",,
+But indeed, I don't see how I would go about doing that in a method using kernels, so you are probably better off using what I call unsupervised feature selection."
 p_f76e70e30745,Input and output feature shapes in CNN for speech recognition,"An especially good application domain for an EBL is natural language processing (NLP). Here a rich domain theory, i.e., a natural language grammar—although neither perfect nor complete, is tuned to a particular application or particular language usage, using a treebank (training examples). Rayner pioneered this work. The first successful industrial application was to a commercial NL interface to relational databases. The method has been successfully applied to several large-scale natural language parsing systems, where the utility problem was solved by omitting the original grammar (domain theory) and using specialized LR-parsing techniques, resulting in huge speed-ups, at a cost in coverage, but with a gain in disambiguation.
 EBL-like techniques have also been applied to surface generation, the converse of parsing.
 When applying EBL to NLP, the operationality criteria can be hand-crafted, or can be
 inferred from the treebank using either the entropy of its or-nodes
 or a target coverage/disambiguation trade-off (= recall/precision trade-off = f-score).
-EBL can also be used to compile grammar-based language models for speech recognition, from general unification grammars.",,
+EBL can also be used to compile grammar-based language models for speech recognition, from general unification grammars."
 p_2d94f8221f61,How to train convolutional neural networks on unbalanced datasets of images?,"By oversampling. When training a CNN, you generally use a mini-batch gradient descent method. The mini-batch method consists on taking some images at random and performing a gradient step with those images by backpropagating the loss of the model on those images. This random selection doesn't need to be uniform on all the images. Instead, you can make the images in the classes with few elements appear with more likelihood (oversampling them) than the other images. With this, you can help the CNN not only to learn about the most prevalent classes.
-In addition, if you have very few number of images of some classes, it is recommended to do image augmentation, thus generate more images in order to avoid overfitting those classes.",,
+In addition, if you have very few number of images of some classes, it is recommended to do image augmentation, thus generate more images in order to avoid overfitting those classes."
 p_b09bdb42131f,Why does high-dimensional Euclidean space have exponentially large sets of almost orthogonal vectors?,"First of all, a picture should not be taken to define if there are or no groups on your data, since no matter what projection you use (linear with PCA or manifold with tSNE), you are reducing a 64-dimensional space into a 2-dimensional space, that's a lot of information lost.
 Secondly, as far as I know, no theorem guarantees you can find clusters on any given X matrix, probably the opposite yes as per An Impossibility Theorem for Clustering. So to your first question, I sadly would say no.
 So I would give you two pieces of advice to validate if there are such groups in your data:
 -
 You can try using a projection algorithm before clustering like you already have, but I recommend using UMAP instead of tSNE or PCA.
 -
-Use a metric to evaluate cluster separation like inertia if you use K-Means or silhouette if using any other.",,
-p_846cee6787a3,"StratifiedKFold: ValueError: Supported target types are: ('binary', 'multiclass'). Got 'multilabel-indicator' instead","I think this error comes from `confusion_matrix()`, here we have three ""types_of_target"": multiclass, multilabel-indicator, continuous-multioutput.
-For example, `np.array([1, 0, 2])` is multiclass, it's one-hot-encoding `np.array([[0,1,0],[1,0,0],[0,0,1]])` is multilabel-indicator, what we predict `np.array([0.3,0.4,0.3],[0.7,0.2,0.1],[0.1,0.1,0.8])` is continuous-multioutput.
-The input of `confusion_matrix` must be of type ""multiclass"".
-I think you can try
-[CODE]
-confusion_matrix(y_true.argmax(axis=1),np.rint(y_pred).argmax(axis=1))
-[/CODE]
-by converting y_true from multilabel-indicator to multiclass, and y_pred from probs(continuous-multioutput) to one-hot(multilabel-indicator) then multiclass.",,
+Use a metric to evaluate cluster separation like inertia if you use K-Means or silhouette if using any other."
+p_846205f3ab13,Forecasting using Boosting methods on Non-stationary Time Series data,"I have a time-series dataset (daily frequency) representing the sales of a product to a customer over time. The sales is represented as the following:
+$$[0, 0, 0, 0, 24, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 17, 0, 0, 0, 0, 9, 0, ...]$$
+in which each number represents the sales of the product in a day.
+The problem is that time-series forecast methods (ARMA, HoltWinters) work well for ""continuous"" and ""smooth"" data, but is not producing good results in this case.
+I want to make a forecast of that series, with attention to 2 points: (1) assuring non-negative values and (2) sparse/ non-continuous data. Anyone knows how to approach this problem? What methods/ technique?
+Thanks!"
 p_6f285a6b2f96,Do CNN convolution and pooling layers get backpropogated?,"All layers of a neural network take part in the back-propagation process.
 This includes the convolutional layers and the pooling layers. In general, every step of the network that the input has to go thru, the back propagation goes thru as well (in reverse order).
 However, not all layers contain trainable parameters. For example standard pooling layers (max-pooling, average-pooling) and standard activation layers (sigmoid, ReLU, softmax) don't have any parameters to adjust. They still take part in the back propagation, contributing their partial derivatives, but they just have no weights that can be updated.
@@ -339,25 +323,25 @@ Note: I assume that what you refer to as ""feed forward part"", are the
 fully-connected layers that are usually placed as the final layers of
 a network. In standard CNNs, all the network is a ""feed forward part"", (including convolutional layers)
 it just means that the input goes thru a sequential pipeline until
-becoming the final output.",,
+becoming the final output."
 p_0457988acb3f,Choosing best model produced from different algorithms. Metric produced by cross-validation on the train set or metric produced on the test set?,"When the distances between input points are interpreted as a graph, then the Laplacian matrix of the graph can help to estimate the marginal distribution. Suppose that the input data include ℓ labeled examples (pairs of an input x and a label y) and u unlabeled examples (inputs without associated labels). Define W to be a matrix of edge weights for a graph, where Wij is a similarity built from distance measure between the data points xi and xj (so that more close implies higher Wij). Define D to be a diagonal matrix with Dii=∑j=1ℓ+uWij and L to be the Laplacian matrix D−W. Then, as the number of data points ℓ+u increases, L converges to the Laplace–Beltrami operator ΔM, which is the divergence of the gradient ∇M. Then, if 𝐟 is a vector of the values of f at the data, 𝐟=[f(x1),…,f(xl+u)]T, the intrinsic norm can be estimated:
 ‖f‖I2=1(ℓ+u)2𝐟TL𝐟
-As the number of data points ℓ+u increases, this empirical definition of ‖f‖I2 converges to the definition when 𝒫X is known.",,
-p_40ae830b4735,MLOps for beginner,"MLOps is a paradigm, including aspects like best practices, sets of concepts, as well as a development culture when it comes to the end-to-end conceptualization, implementation, monitoring, deployment, and scalability of machine learning products. Most of all, it is an engineering practice that leverages three contributing disciplines: machine learning, software engineering (especially DevOps), and data engineering. MLOps is aimed at productionizing machine learning systems by bridging the gap between development (Dev) and operations (Ops). Essentially, MLOps aims to facilitate the creation of machine learning products by leveraging these principles: CI/CD automation, workflow orchestration, reproducibility; versioning of data, model, and code; collaboration; continuous ML training and evaluation; ML metadata tracking and logging; continuous monitoring; and feedback loops.",,
+As the number of data points ℓ+u increases, this empirical definition of ‖f‖I2 converges to the definition when 𝒫X is known."
+p_40ae830b4735,MLOps for beginner,"MLOps is a paradigm, including aspects like best practices, sets of concepts, as well as a development culture when it comes to the end-to-end conceptualization, implementation, monitoring, deployment, and scalability of machine learning products. Most of all, it is an engineering practice that leverages three contributing disciplines: machine learning, software engineering (especially DevOps), and data engineering. MLOps is aimed at productionizing machine learning systems by bridging the gap between development (Dev) and operations (Ops). Essentially, MLOps aims to facilitate the creation of machine learning products by leveraging these principles: CI/CD automation, workflow orchestration, reproducibility; versioning of data, model, and code; collaboration; continuous ML training and evaluation; ML metadata tracking and logging; continuous monitoring; and feedback loops."
 p_640cfd834b1e,What metrics determine the quality of the model?,"I built a Logistic Regression model and I would like to evaluate the performance of the model. I would like to understand its evaluation metrics.
-What do the metrics Sensitivity, Specificity, False Positives Rate, Precision, Recall, and Accuracy tell us about this model?",,
+What do the metrics Sensitivity, Specificity, False Positives Rate, Precision, Recall, and Accuracy tell us about this model?"
 p_364a0e6a2c82,Recursive Transfer Learning,"Is there any methodology called Recursive Transfer Learning? For example, let's consider a situation that we have a lack of data while training a convolution neural network (CNN) for object detection from scratch. Let's assume hypothetically the CNN is to be trained for recognizing (detecting) the dogs of the beagle-bone breed. And we also demand a very high accuracy result of over 90% for 0.9 IOU threshold from our model. The problem is that our dataset is very small with only 500 labeled images of various breeds of dogs, with only 30-40 images per dog breed. And we are interested in detecting the dogs of only beagle bone breed (but with very high accuracy).
-We figure out two ways of solving the problem, conventional transfer learning, and recursive transfer learning.",,
+We figure out two ways of solving the problem, conventional transfer learning, and recursive transfer learning."
 p_f2bbc603dcc8,"In Transformer's multi-headed attention, how attending ""different representation subspaces at different positions"" is achieved?","here. Multi head merge As a final step, the attention score of each head is merged by simply reshaping the full attention score matrix so that the per-head attention scores are concatenated into a single attention score. Summing it up
 With a clearer view of what the architecture of the model is and how its computational graphs looks like, we can go back to your original questions and say:
 The multi-headed model can capture richer interpretations because the embedding vectors for the input gets ""segmented"" across multiple heads and therefore different sections of the embedding can attend different per-head subspaces that link back to each word.
 In a more general sense, one can argue that running through the scaled dot-product attention multiple times in parallel and concatenating is a form of ensembling.
 I hope it helps. For more details about the several operation taking place in the transformer architecture, I suggest you have a look at this post from which my answer is heavily influenced from:
-[1] 3.2.2",,
+[1] 3.2.2"
 p_a66eb6e89f1a,What is a temporal summation device composed of in physical neural networks?,"It sounds like you are grappling with large data set sizes, for which I first suggest switching to `mini-batch k-means`. Mini-batch scales better so will be less frustrating.
 Regarding apriori estimates of the `inertia_`, I suggest using a sample data set to approximate the `inertia_` with appropriate margins of error. But, mini-batch may just preclude your need for apriori `inertia_`.
-Hope this helps!",,
-p_c754520b5e25,Updating Google News Word2vec Word Embedding?,Is there any benefits from using Doc2vec for word embedding ( replacing word2vec ) ? in other hand if I train word2vec and doc2vec with the same dataset will I have the same word vectors ?,,
+Hope this helps!"
+p_c754520b5e25,Updating Google News Word2vec Word Embedding?,Is there any benefits from using Doc2vec for word embedding ( replacing word2vec ) ? in other hand if I train word2vec and doc2vec with the same dataset will I have the same word vectors ?
 p_b04eede6eaeb,K-means: What are some good ways to choose an efficient set of initial centroids?,"An approach that yields more consistent results is K-means++. This approach acknowledges that there is probably a better choice of initial centroid locations than simple random assignment. Specifically, K-means tends to perform better when centroids are seeded in such a way that doesn't clump them together in space.
 In short, the method is as follows:
 - Choose one of your data points at random as an initial centroid.
@@ -365,7 +349,7 @@ In short, the method is as follows:
 - Choose your next centroid from the remaining datapoints with probability proportional to $D(x)^2$
 - Repeat until all centroids have been assigned.
 Note: $D(x)$ should be updated as more centroids are added. It should be set to be the distance between a data point and the nearest centroid.
-You may also be interested to read this paper that proposes the method and describes its overall expected performance.",,
+You may also be interested to read this paper that proposes the method and describes its overall expected performance."
 p_c33259efdb02,Why this model does not converge in keras?,"This case has an underlying story but I have essentially boiled it down to the simplest possible re-producible example I could.
 Essentially let us think that I have up to 1000 nodes and each node represented by a small (this case is a 3-cell vector) vector and I concatenate and represent these nodes as a padded 3*1000 input vector and need to find out which one is more suitable. So the model is trying to predict 1000 float values, one for each node.
 Let's imagine the function to score nodes is this arbitrary code:
@@ -376,8 +360,8 @@ def score_vector(v):
     return float(Defs.INVALID_SCORE)
   return float(a * math.sqrt(a - c) / math.log(b + 2, 5))
 [/CODE]
-And essentially my model is supposed to learn this function plus an argmax to find the node that has the highest score. This looks to me like a pretty simple problem compared to the problems I have solved so far (but it is different too).",,
-p_9736111200fa,Understanding output probabilites of xgboost in multiclass problems,"Holographic Associative Memory (HAM) is an analog, correlation-based, associative, stimulus-response system. Information is mapped onto the phase orientation of complex numbers. The memory is effective for associative memory tasks, generalization and pattern recognition with changeable attention. Dynamic search localization is central to biological memory. In visual perception, humans focus on specific objects in a pattern. Humans can change focus from object to object without learning. HAM can mimic this ability by creating explicit representations for focus. It uses a bi-modal representation of pattern and a hologram-like complex spherical weight state-space. HAMs are useful for optical realization because the underlying hyper-spherical computations can be implemented with optical computation.",,
+And essentially my model is supposed to learn this function plus an argmax to find the node that has the highest score. This looks to me like a pretty simple problem compared to the problems I have solved so far (but it is different too)."
+p_9736111200fa,Understanding output probabilites of xgboost in multiclass problems,"Holographic Associative Memory (HAM) is an analog, correlation-based, associative, stimulus-response system. Information is mapped onto the phase orientation of complex numbers. The memory is effective for associative memory tasks, generalization and pattern recognition with changeable attention. Dynamic search localization is central to biological memory. In visual perception, humans focus on specific objects in a pattern. Humans can change focus from object to object without learning. HAM can mimic this ability by creating explicit representations for focus. It uses a bi-modal representation of pattern and a hologram-like complex spherical weight state-space. HAMs are useful for optical realization because the underlying hyper-spherical computations can be implemented with optical computation."
 p_73acf7a93a6e,How do I know the best pruning criteria for decision trees?,"Experimentally: using cross-validation on a subset of your training data, compute the performance of every option that you want to consider. Then select the best option and train the final model using this option.
 [CODE]
 // different settings for hyper-parameters,
@@ -394,11 +378,11 @@ for each hp in hpSet:
 bestHP = pick maximum hp in 'perf'
 model = train(trainSet, bestHP)
 perf = test(model, testSet)
-[/CODE]",,
+[/CODE]"
 p_147504570de5,Recommendation model that can recommend already bought item,"(e.g., milk), just use the recommendation algorithm. If all the products have the same tendency to be bought few times, build a model for that (e.g., probability for buying another time given already buying x times) and combine the models.
-If your products are very different from this aspect you might need to get into a lower level. Different domains require different solution but you might split the product by the buying behavior and train few recommendation systems, add the number of buying as a feature, etc.",,
+If your products are very different from this aspect you might need to get into a lower level. Different domains require different solution but you might split the product by the buying behavior and train few recommendation systems, add the number of buying as a feature, etc."
 p_d71dc7819055,Causal inference VS Active learning?,"Imagine we have some lists of features that are changing in time. Each row of the list corresponds to a sample (Change in space). I would like to know whether machine learning is able to determine the effect of each sample on another sample. For instance, the target value for the sample ""S"" is dependent on features of samples ""S-4"",""S-3"",""S-2"",""S-1"",""S+1"",""S+2"",""S+3"". I have seen something like Active learning and Causal Inference but still not sure each of which would be useful for my aim.
-To elaborate more, imagine we have the picture below:",,
+To elaborate more, imagine we have the picture below:"
 p_2c8fa9b5445c,How does feature standardization help in machine learning algorithms?,"I'd like to import the Rotten Tomatoes Movie Review dataset into a single data frame. How can I combine two datasets that are 1-column strings into a `text, label` shape?
 Here's where I'm at so far (you can duplicate in Google Colab) :
 [CODE]
@@ -433,10 +417,10 @@ df = pd.concat([df_pos, df_neg], ignore_index=True)
 df.head(10)
 
 ...
-[/CODE]",,
+[/CODE]"
 p_74d40bf511a9,What are the main types of data drift in software engineering?,"Another important area is software engineering, where three types of data drift affecting data fidelity may be recognized. Changes in the software environment (""infrastructure drift"") may invalidate software infrastructure configuration. ""Structural drift"" happens when the data schema changes, which may invalidate databases. ""Semantic drift"" is changes in the meaning of data while the structure does not change. In many cases this may happen in complicated applications when many independent developers introduce changes without proper awareness of the effects of their changes in other areas of the software system.
 For many application systems, the nature of data on which they operate are subject to changes for various reasons, e.g., due to changes in business model, system updates, or switching the platform on which the system operates.
-In the case of cloud computing, infrastructure drift that may affect the applications running on cloud may be caused by the updates of cloud software.",,
+In the case of cloud computing, infrastructure drift that may affect the applications running on cloud may be caused by the updates of cloud software."
 p_61b91ed1b4ed,Normalize matrix in Python numpy,"Still, this is not the standard way to do this. You're trying to do some ""Feature Scaling"" see here Then the formula is:
 [CODE]
 import numpy as np
@@ -471,16 +455,16 @@ Result:
  [ 0.71428571  0.71428571]
  [ 1.          1.        ]]
 [/CODE]
-If you want to scale the entire matrix (not column wise), then remove the `axis=0` and change the lines `denom[denom==0] = 1` for `denom = denom + (denom is 0)`.",,
-p_10f99595eec0,Why is 10 considered the default value for k-fold cross-validation?,I am confused about how I choose the number of folds (in k-fold CV) when I apply cross validation to check the model. Is it dependent on data size or other parameters?,,
-p_a907fb1fc3df,How to optimize XGBoost performance accuracy?,"I am curious on what differences in implementation allow speed up of lightGBM over XGBoost, some times up to magnitude of orders.",,
+If you want to scale the entire matrix (not column wise), then remove the `axis=0` and change the lines `denom[denom==0] = 1` for `denom = denom + (denom is 0)`."
+p_10f99595eec0,Why is 10 considered the default value for k-fold cross-validation?,I am confused about how I choose the number of folds (in k-fold CV) when I apply cross validation to check the model. Is it dependent on data size or other parameters?
+p_a907fb1fc3df,How to optimize XGBoost performance accuracy?,"I am curious on what differences in implementation allow speed up of lightGBM over XGBoost, some times up to magnitude of orders."
 p_1ab9201dafa1,How does random projection simplify data dimensionality while preserving distances?,"I would go for dimensionality reduction. You can start with SVD (should be available in Weka). If SVD is too slow / too memory consuming, then there are still some options:
 -
 CUR-decomposition: a variant of singular-value decomposition that keeps the matrices of the decomposition sparse if the original matrix is sparse (see: this chapter of Mining Massive Datasets book)
 -
 Random projections: projecting the data onto a random lower-dimensional subspace (see: the Random projection in dimensionality reduction: Applications to image and text data paper)
 -
-Coresets: Given a matrix A, a coreset C is defined as a weighted subset of rows of A such that the sum of squared distances from any given k-dimensional subspace to the rows of A is approximately the same as the sum of squared weighted distances to the rows in C see the Dimensionality Reduction of Massive Sparse Datasets Using Coresets paper)",,
+Coresets: Given a matrix A, a coreset C is defined as a weighted subset of rows of A such that the sum of squared distances from any given k-dimensional subspace to the rows of A is approximately the same as the sum of squared weighted distances to the rows in C see the Dimensionality Reduction of Massive Sparse Datasets Using Coresets paper)"
 p_9d6ea0617554,"I have two dataframes, df and df1, I want to check if df1 columns values is present in df columns and print the entire row of the df if present","You can accomplish this by comparing the two columns using `.isin()`, like so:
 [CODE]
 import pandas as pd
@@ -504,7 +488,7 @@ Outputs:
 [ 4  8 12 16]
 [ 1  5  9 13]
 [/CODE]
-If you need to check all different combinations of columns I believe you would need to loop over the different combinations. E.g. `for col_name in df1.columns` would get you the column name as a string.",,
+If you need to check all different combinations of columns I believe you would need to loop over the different combinations. E.g. `for col_name in df1.columns` would get you the column name as a string."
 p_ac8076955c80,How to get the inertia at the begining when using sklearn.cluster.KMeans and MiniBatchKMeans,"you can find the list of an algorithm's attributes from the sklearn page for the corresponding algorithm.
 For Kmeans:
 [CODE]
@@ -522,24 +506,28 @@ Sum of squared distances of samples to their closest cluster center.
 n_iter_ :int
 Number of iterations run.
 [/CODE]
-Reference:",,
-p_652e83bf1db2,"Why are images, audio/video clips, text regarded as unstructured data?","It is a bad idea to counterpose ""unstructure data"" to, say, tabular data (as in ""non-tabular data""), as you will have to elliminate other alternatives as well (e.g., ""non-tabular and non-graph and ... data""). ""Plain text"" (-- my choice) or ""raw text"" or ""raw data"" sound fine.",,
-p_eacef662a3d5,How to generate data if algo itself is involved in the process with a feedback loop?,"Ill supply two tutorials I used when I first started using fit_generator. That being said the first thing to remember is that a generator is essentially like any other function your write that returns something with the exception is that the function runs a continuous loop that is designed not to exit. For example, in a normal function, you would use return to return some chunk of data every time that function is called. In a generator, the function returns data in chunks continuously until there is no data to return. This is what the yield statement does. On my project, I have a couple of terabytes of signal data. Even on a powerful server that is a little bit too much data for hardware I use. So the generator function serves up chunks of data in batches, it can be run in parallel as well to increase speed. This approach also greatly reduces your memory usage and usually, your system's memory will hit some point and not really change until all data has been fed to the DNN. I",,
+Reference:"
+p_652e83bf1db2,"Why are images, audio/video clips, text regarded as unstructured data?","It is a bad idea to counterpose ""unstructure data"" to, say, tabular data (as in ""non-tabular data""), as you will have to elliminate other alternatives as well (e.g., ""non-tabular and non-graph and ... data""). ""Plain text"" (-- my choice) or ""raw text"" or ""raw data"" sound fine."
+p_eac5941a7c2f,Why is cross entropy based on Bernoulli or Multinoulli probability distribution?,"The cross-entropy (CE) method is a Monte Carlo method for importance sampling and optimization. It is applicable to both combinatorial and continuous problems, with either a static or noisy objective.
+The method approximates the optimal importance sampling estimator by repeating two phases:
+Draw a sample from a probability distribution.
+Minimize the cross-entropy between this distribution and a target distribution to produce a better sample in the next iteration.
+Reuven Rubinstein developed the method in the context of rare-event simulation, where tiny probabilities must be estimated, for example in network reliability analysis, queueing models, or performance analysis of telecommunication systems. The method has also been applied to the traveling salesman, quadratic assignment, DNA sequence alignment, max-cut and buffer allocation problems."
 p_c0ee752e59c2,How to add non-image features along side images as the input of CNNs,"I'm training a convolutional neural network to classify images on fog conditions (3 classes). However, for each of about 150.000 images I also have four meteorological variables available that might help in predicting the classes of the images. I was wondering how I could add the meteorological variables (e.g. temperature, wind speed) to the existing CNN structure so that it can help in the classification.
 One way I can already think of is creating another (small) feedforward neural net alongside the CNN and then concatenating the outputs of the CNN layers and the hidden layers of the non-image neural net to each other at the dense layer.
 The second way I could think of is just contacting these features to the dense layer. However, in this case, the non-image variables will (I think) only be able to make linear predictions.
-Are there any other (better) ways that the non-image features could be included in the model? And what would be the advisable method considering the amount of data I have?",,
+Are there any other (better) ways that the non-image features could be included in the model? And what would be the advisable method considering the amount of data I have?"
 p_566dafc89861,Pearson vs Spearman vs Kendall,"I'm using a corr vector, combined with RFE, to perform feature selection.
-I keep reading conflicting things online as to whether I should use Pearson's or Spearman's...",,
+I keep reading conflicting things online as to whether I should use Pearson's or Spearman's..."
 p_f24a586b6be8,Pattern Recognition on Financial Market,"These are some suggestions that might be useful.
 - The data on the curve are bumpier than the roads in my country. So I think you should start by smoothing the curve. There are many smoothing filters like from the simplest median smoothing to Local Regression models like LOESS. There are some parameters to tweak. Take a look at the example.
 - Finding the local maxima. Python's numpy has an implementation for this and this should help.
 My idea is to basically smooth till you get your head and shoulders i.e., three maxima.
 Warning: Smoothing though reduces the amount of noise (not in literal noise sense) on the curve, it tends to shift the curve from its original position to represent it.
-A sample Python implementation will be like",,
+A sample Python implementation will be like"
 p_52b45fb1d882,Keras Attention Guided CNN problem,"Convolutional neural networks (CNN) are a class of deep neural network whose architecture is based on shared weights of convolution kernels or filters that slide along input features, providing translation-equivariant responses known as feature maps. CNNs take advantage of the hierarchical pattern in data and assemble patterns of increasing complexity using smaller and simpler patterns discovered via their filters.
 Convolutional networks were inspired by biological processes in that the connectivity pattern between neurons resembles the organization of the animal visual cortex. Individual cortical neurons respond to stimuli only in a restricted region of the visual field known as the receptive field. The receptive fields of different neurons partially overlap such that they cover the entire visual field.
-CNN uses relatively little pre-processing compared to other image classification algorithms. This means that the network learns to optimize the filters (or kernels) through automated learning, whereas in traditional algorithms these filters are hand-engineered. This reduced reliance on prior knowledge of the analyst and on human intervention in manual feature extraction makes CNNs a desirable model.",,
+CNN uses relatively little pre-processing compared to other image classification algorithms. This means that the network learns to optimize the filters (or kernels) through automated learning, whereas in traditional algorithms these filters are hand-engineered. This reduced reliance on prior knowledge of the analyst and on human intervention in manual feature extraction makes CNNs a desirable model."
 p_de296db2bf08,issue loading the ckpt file PytorchStreamReader failed reading zip archive: failed finding central directory,"I am trying to load the ckpt file and getting error
 `PytorchStreamReader failed reading zip archive: failed finding central directory`
 Here is the code
@@ -567,57 +555,54 @@ if os.path.exists(path):
         print(f""An error occurred while loading the checkpoint: {e}"")
 else:
     print(f""The checkpoint file '{path}' does not exist."")
-[/CODE]",,
+[/CODE]"
 p_3d66d15e99b0,Logistic Regression using Logisticregression() class,"You face three problems and here are my recommendations:
 1. unbalanced classes
 Logistic regression (unlike other methods) is very well capabable of handling imbalanced classes per se. There is the bias weight that shifts all the predictions around the correct mean. But it comes with some caveats mentioned in the paper below.
 2. different class distribution in train/test data
 First of all it is a sign of danger that you have different kind of data in train and test set. If your taining data does not represent your test (or more important) prediction situation very well, even the best model does not generalize and might make poor predictions.
 Anyway, you can change (or have different) class distribution in the training set and still obtain unbiased predictions. This can be done by introducing using small modifications to the prediction (or the model). For more see King, G., Zeng, L. (2001) ‘Logistic Regression in Rare Events Data’ Political Analysis, 9, Pp. 137–163.
-3. potential overfitting",,
+3. potential overfitting"
 p_470411ce641f,Neural network q learning for tic tac toe - how to use the threshold,"Question Description
 We are performing a lot of timeseries queries, these queries sometimes result in issues, they are usually performed through an API (Python) and sometimes result in complete failure due to data missing.
 Due to this situation we are not sure where to educate ourselves and get the answer to this specific question on, how to deal with missing data in our timeseries (influxdb) database
 Example
 To describe a problem in an example..
 We have some timeseries data, let's say we measure the temperature of the room, now we have many rooms and sometimes sensors die or stop working for a week or two, then we replace them and so on, in that timeframe the data is missing.
-Now we try to perform certain calculations, they fail, let's say we want to calculate the temperature average per each day, now this will fail because some days we have no measurement input on the sensors.",,
-p_d80ae1cabc69,Importance Sampling in Off-policy n-step Sarsa,"The cross-entropy (CE) method is a Monte Carlo method for importance sampling and optimization. It is applicable to both combinatorial and continuous problems, with either a static or noisy objective.
-The method approximates the optimal importance sampling estimator by repeating two phases:
-Draw a sample from a probability distribution.
-Minimize the cross-entropy between this distribution and a target distribution to produce a better sample in the next iteration.
-Reuven Rubinstein developed the method in the context of rare-event simulation, where tiny probabilities must be estimated, for example in network reliability analysis, queueing models, or performance analysis of telecommunication systems. The method has also been applied to the traveling salesman, quadratic assignment, DNA sequence alignment, max-cut and buffer allocation problems.",,
-p_e3d3fa3541dc,Purpose of weights in neural networks,"In convolution layers, weights are the filter values.
-Weights of a CNN network is determined by the number and size of filters. Weights doesn't depend on shape of input image.
-Filters of pre-trained network are capable of detecting different features in an image. Consider sobel filter which detects edges in an image. A 3x3 sobel filter can be
-used to detect edges in an image of any size. Similarly, those filters can be reused instead of again learning from scratch.
-That's why, weights of CNN network can be transferred to another CNN network with different input shape.
-However, number of layers, no. of filters, filter sizes and number of image channels must be same.
-For transfer learning, best practices would be to use pre-trained model for similar task and don't change the input shape to very small or large.
-On the other hand, weights of Fully Connected(Dense) layer can't be transferred. Because, those weights depend on image size. Dense layers at the end of CNN network should be cut off and recreated to adopt to change in image size.",,
-p_bfcdc78ec280,What contradiction arises when a sample subsumes both characteristic samples?," @xof6 is correct in the sense that the more depth the model has the more it tends to overfit, but I wanted to add some more parameters that might be useful to you. I do not know which package you are using with R and I am not familiar with R at all, but I think there must be counterparts of these parameters implemented there.
+Now we try to perform certain calculations, they fail, let's say we want to calculate the temperature average per each day, now this will fail because some days we have no measurement input on the sensors."
+p_d7ff55fefa25,What are the inputs to the first decoder layer in a Transformer model during the training phase?,"Updated answer
+The Transformer model has 2 parts: encoder and decoder.
+Both encoder and decoder are comprised of a sequence of attention layers. Each layer is comprised of a combination of multi-head attention blocks, positional feedforward layers, normalization, and residual connections.
+The attention layers from the encoder and decoder are slightly different: the encoder only has self-attention blocks while the decoder alternates self-attention with encoder attention blocks. Also, the self-attention blocks are masked to ensure causal predictions (i.e. the prediction of token N only depends on the previous N - 1 tokens, and not on the future ones).
+In the blocks in the attention layers no parameters are shared.
+Apart from that, there are other trainable elements that we have not mentioned: the source and target embeddings and the linear projection in the decoder before the final softmax."
+p_e3cccbbd7192,Why are state space models ideal for devices like phones?,"dependence, but projects future states from localised, neighboring states. EDM is thus a state-space, nearest-neighbors paradigm where system dynamics are inferred from states derived from observational time series. This provides a model-free representation of the system naturally encompassing nonlinear dynamics.
+A cornerstone of EDM is recognition that time series observed from a dynamical system can be transformed into higher-dimensional state-spaces by time-delay embedding with Takens's theorem. The state-space models are evaluated based on in-sample fidelity to observations, conventionally with Pearson correlation between predictions and observations."
+p_bfcdc78ec280,What contradiction arises when a sample subsumes both characteristic samples?,"@xof6 is correct in the sense that the more depth the model has the more it tends to overfit, but I wanted to add some more parameters that might be useful to you. I do not know which package you are using with R and I am not familiar with R at all, but I think there must be counterparts of these parameters implemented there.
 Number of trees - The bigger this number, the less likely the forest is to overfit. This means that as each decision tree is learning some aspect of the training data, you are getting more options to choose from, so to speak.
 Number of features - This number constitutes how many features each individual tree learns. As this number grows, the trees get more and more complicated, hence they are learning patterns that might not be there in the test data. It will take some experimenting to find the right value, but such is machine learning.
-Experiment with the general depth as well, as we mentioned!",,
-p_59c51a488d68,Why do position embeddings work?,"The token embeddings are not fixed, they are learned. Therefore, during training, the value learned for the token embeddings is intrinsically one that is useful after adding it up with the positional embeddings. Token embeddings are trained precisely based on such a situation and therefore nothing gets ""erased"", just that the learned vectors are appropriate to be combined with positional embeddings.",,
+Experiment with the general depth as well, as we mentioned!"
+p_59c51a488d68,Why do position embeddings work?,"The token embeddings are not fixed, they are learned. Therefore, during training, the value learned for the token embeddings is intrinsically one that is useful after adding it up with the positional embeddings. Token embeddings are trained precisely based on such a situation and therefore nothing gets ""erased"", just that the learned vectors are appropriate to be combined with positional embeddings."
 p_dfaacd29d6ae,Is this a good practice of feature engineering?,"If you can keep adding new data (based on a main concept such as area i.e. the ZIP code) and the performance of your model improves, then it is of course allowed... assuming you only care about the final result.
 There are metrics that will try to guide you with this, such as the Akaike Information Criterion (AIC) or the comparable Bayesian Information Criterion (BIC). These essentially help to pick a model based on its performance, being punished for all additional parameters that are introduced and that must be estimated. The AIC looks like this:
 $${\displaystyle \mathrm {AIC} =2k-2\ln({\hat {L}})}$$
-where $k$ is the number of parameters to be estimated, i.e. number of features you apply, because each one will have one coefficient in your logistic regression. $\hat{L}$ is the maximum value of the Maximum Likelihood (equivalent to the optimal score). BIC simply uses $k$ slightly differently to punish models.",,
-p_8aa28772bde2,What techniques are used for inpainting longer gaps in audio signals?,"There are several techniques to treat with this data such as:
-- Winsorization
-- Clipping
-- Removing",,
+where $k$ is the number of parameters to be estimated, i.e. number of features you apply, because each one will have one coefficient in your logistic regression. $\hat{L}$ is the maximum value of the Maximum Likelihood (equivalent to the optimal score). BIC simply uses $k$ slightly differently to punish models."
+p_8a9e1d89d979,Do data scientists use Excel?,"First of all, let me tell you that Excel shouldn't be used for machine learning or any data analysis complicated enough that you wouldn't be comfortable doing it on paper. Why? Here is a list of resources to tell you why:
+- You shouldn’t use a spreadsheet for important work (I mean it)
+- Destroy Your Data Using Excel With This One Weird Trick!
+- Using Excel for Statistical Data Analysis - Caveats
+- Problems with Excel
+- Spreadsheet Addiction
+Now, if you really really want to do heavy calculations without exporting your data, I suggest using xlwings. Basically, this allows two-way communication between Excel and Python. Watch the video in the homepage for a quick introduction. In this way, you would be able to use numpy, pandas and scikit-learn (or other machine learning library that you may prefer) without exporting your data first."
 p_6c3f93438e82,My custom stop-words list using tf-idf,"There are multiple techniques that help with the problem you sketch, the applicability of which usually depends on the classification technique and the corpus. But I get the idea you would be helped by some practical examples. So let's go over some of them. Feel free to comment if I tread over familiar grounds, or you want me to elaborate on some of them. Or where to start experimenting with them
 - Stopping A simple technique is applying a stoplist: A list of common words that should be removed. There are pre-packaged lists, but most packages allow you to provide your own.
-- TF/IDF A technique that transforms your features by weighing words by their term frequency (how often do they occur in the document) divided by the document frequency (how often does the word occur in other documents. This way frequent words are made less relevant to the document",,
-p_8e031660930d,Using simulations to train ML algorithms,"What you are proposing is a heuristic method, because you define the rules manually in advance. From a Machine Learning (ML) point of view the ""training"" is the part where you observe some data and decide which rules to apply, and the ""testing"" is when you run a program which applies these rules to obtain a predicted label. As you correctly understood, the testing part should be applied to a test set made of unseen instances. The instances in the test set should also be manually labelled (preferably before performing the testing in order to avoid any bias), so that you can evaluate your method (i.e. calculate the performance).
-Technically you're not using any ML approach here, since there is no part where you automatically train a model. However heuristics can be useful, in particular they are sometimes used as a baseline to compare ML models against.
-[addition following comment]
-I think most of common pre-processing approach requires to convert text into lower case, but a word, taken in different contest, can have a different weight.",,
+- TF/IDF A technique that transforms your features by weighing words by their term frequency (how often do they occur in the document) divided by the document frequency (how often does the word occur in other documents. This way frequent words are made less relevant to the document"
+p_8dfd004081a5,Can HDF5 be reliably written to and read from simultaneously by separate python processes?,"blaze files, protocol buffers, Avro, ...) have very similar properties to HDF, except they are less widely supported (may be limited to just one platform: numpy) and may have specific other limitations. They typically do not offer a compelling advantage.
+HDF is a good complement to databases, it may make sense to run a query to produce a roughly memory-sized dataset and then cache it in HDF if the same data would be used more than once. If you have a dataset which is fixed, and usually processed as a whole, storing it as a collection of appropriately sized HDF files is not a bad option. If you have a dataset which is updated often, staging some of it as HDF files periodically might still be helpful.
+To summarize, HDF is a good format for data which is read (or written) typically as a whole; it is the lingua franca or common/preferred interchange format for many applications due to wide support and compatibility, decent as an archival format, and very fast."
 p_1366d7e0f7e8,What are the main differences between uwot and umap packages in R?,"There are two packages in R that implement the UMAP algorithm for low-dimensional embedding ('uwot' and 'umap'). I've found they can give vastly different results for some datasets. For example, the embeddings below are of the same $4001$ equidistant points in $R^{4000}$.
 In this case the 'umap' package seems to give a better gestalt of a set of equidistant points. On the other hand, in other cases such as the UMAP on Cartesian coordinates of 41K cities below, 'uwot' seems much better.
-I was hoping someone could explain the main differences between these two implementations and give some general advice as to when to use which package.",,
+I was hoping someone could explain the main differences between these two implementations and give some general advice as to when to use which package."
 p_d04d5bfdc8b2,"Isn't computing the ""tractable error"" in Restricted Boltzmann Machines (RBM) intractable?","Yes, calculating $\sum_{h} e^{-E(v, h)}$ does include summing over $2^N$ possible configurations of the hidden vector $h$. However you don't need to actually calculate it:
 If we have the negative log likelihood function
 $$ \mathcal{L}(W, c, b) = - \frac 1T \sum_{t=1}^T \log\left(p(v^{(t)})\right) $$
@@ -630,22 +615,45 @@ $$\begin{array}{ll}
 \sum_h p(h \mid v^{(t)}) \frac{\partial E(v^{(t)},h)}{\partial\theta} - \sum_h\sum_vp(v,h)\frac{\partial E(v,h)}{\partial\theta}
 \right)
 \end{array}$$
-The first term of the difference above is the expected value of $\frac{\partial E(v^{(t)},h)}{\partial\theta}$, given a specific visible vector (i.e. a training example) $v^{(t)}$. This can easily be calculated for each parameter $W, c, b$.",,
+The first term of the difference above is the expected value of $\frac{\partial E(v^{(t)},h)}{\partial\theta}$, given a specific visible vector (i.e. a training example) $v^{(t)}$. This can easily be calculated for each parameter $W, c, b$."
 p_d445711c34af,Do categorical features always need to be encoded?,"It depends. Some algorithms, for example ID3 are able to handle categorical variables. Other, like CART algorithm are not.
 There are two basic approaches to encode categorical data as continuous.
 - One-hot encoding
 - Mean encoding
 One-hot encoding is pretty straightforward and is implemented in most software packages. The drawback is that it runs into problems if you have many categories (because the number of encoding dimensions is equal to number of categories).
 Mean encoding (also sometimes called target encoding) consists of encoding categories with means of target (for example in regression if you have classes 0 and 1 then class 0 is encoded by mean of response for examples with 0 and so on). There are some answers on this site on that which provide more detail. I also encourage you to see this video if you want to get more about how it works and how you can implement it (there are several ways that to do mean encoding and each has its pros and cons).
-In Python you can do mean encoding yourself (some approaches are shown in the video from the series I linked) or you can try Category Encoders from scikit-learn contrib.",,
-p_886bd1541804,How to check for overfitting with SVM and Iris Data?," -
-The direct way to check your model for overfitting is to compare its performance on a training set with its performance on a testing set; overfitting is when your train score is significantly above your cv score.
-According to your comments, your r2 score is 0.97 on the training set, and 0.86 on your testing set (or similarly, 0.88 cv score, mean across 10 folds). That's somewhat overfitting, but not extremely so; think if 0.88 is ""good enough"" for your requirements
--
-The r2 score is 1 - MSE of errors / variance of true values. In the example you showed, all of the three true values were the same; i.e. their variance is zero. The r2 score should've been a negative infinite, but apparently sklearn corrects this to 0; you can verify that changing `y_true` to `[0.9, 0.9, 0.90001]` changes your r2 score to a very large negative number (around -2*10**9).
-This is why checking r2 against a small sample is not a good idea; the mean of the small sample contains too much important information.
--",,
-p_4f6ae1954d4f,How to do spelling correction for a language but also correct some words in other language,"I you want some kind of data-sets like Google spell checking data I suggest you look into the The WikEd Error Corpus dataset. The corpus consists of more than 12 million sentences with a total of 14 million edits of various types, this edits include: spelling error corrections, grammatical error corrections, stylistic changes. All these from the Wikipedia correction history. The owners (authors) of the data-set describe the data mining process in this paper. Also check this question in quora it contains links to various data-sets with spelling errors. Finally this page can also be useful.",,
+In Python you can do mean encoding yourself (some approaches are shown in the video from the series I linked) or you can try Category Encoders from scikit-learn contrib."
+p_8867b4f4d8d3,How to fit a math formula to data?,"You can use two methods: one that takes a formula argument or if you are not using formula you can use `model.matrix`.
+You can do the following:
+[CODE]
+# Using the same data from the question:
+data <- data.table(A = c(0, 2, 4),
+                   B = c(1, 3, 5))
+
+> data
+
+   A B
+1: 0 1
+2: 2 3
+3: 4 5
+[/CODE]
+If only the raw data and the interactions are required
+[CODE]
+formula = y ~ .^2
+
+model.matrix(formula, data=data)
+  (Intercept) A B A:B
+1           1 0 1   0
+2           1 2 3   6
+3           1 4 5  20
+[/CODE]
+If raw data, squared columns, interactions and intercept are needed, just like the question
+You can use the following formula for all variables:
+[CODE]
+formula = y ~ .^2 + poly(var, 2, raw=TRUE)[, 2] ... etc
+[/CODE]
+In addition you can paste the variables names automatically. Formula based on this post"
+p_4f6ae1954d4f,How to do spelling correction for a language but also correct some words in other language,"I you want some kind of data-sets like Google spell checking data I suggest you look into the The WikEd Error Corpus dataset. The corpus consists of more than 12 million sentences with a total of 14 million edits of various types, this edits include: spelling error corrections, grammatical error corrections, stylistic changes. All these from the Wikipedia correction history. The owners (authors) of the data-set describe the data mining process in this paper. Also check this question in quora it contains links to various data-sets with spelling errors. Finally this page can also be useful."
 p_27118ce628e7,Normalize matrix in Python numpy,"nazz's answer doesn't work in all cases and is not a standard way of doing the scaling you try to perform (there are an infinite number of possible ways to scale to [-1,1] ). I assume you want to scale each column separately:
 1) you should divide by the absolute maximum:
 [CODE]
@@ -660,18 +668,18 @@ safe_max[safe_max==0] = 1
 arr = arr / safe_max
 [/CODE]
 Still, this is not the standard way to do this. You're trying to do some ""Feature Scaling"" see here
-Then the formula is:",,
+Then the formula is:"
 p_f257201ba6c6,"""Object"" Detection in Textual Data","I have a task where the input is a parsed document (i.e., full text in 1 string or tokens) and I need to classify parts of the text into say 5 classes (i.e., 5 tokens from the entire text are labeled into 5 different classes).
 Example:
 Document #1: ""... cat ..."" (the token ""cat"" belongs to class ""0"" which is animals)
 Document #2: ""... fish ..."" (the token ""fish"" belongs to class ""0"" which is animals)
 It is important to note that at inference time, I have the entire document (in text), and so most of the tokens from it do not belong to any of the classes.
-What would be a good approach to this task? I thought about a simple classification problem where I take the labeled tokens from each document and input it into an RNN classifier, but that ignores the rest of the document and at test time irrelevant tokens can have larger probabilities than the labeled tokens.",,
+What would be a good approach to this task? I thought about a simple classification problem where I take the labeled tokens from each document and input it into an RNN classifier, but that ignores the rest of the document and at test time irrelevant tokens can have larger probabilities than the labeled tokens."
 p_57ba8352fae1,How to use binary text classifier(built using SVM with TF-IDF) to classify new text document?,"As you've described it, Step 4 is where you want to use TF-IDF. Essentially, TD-IDF will count each term in each document, and assign a score given the relative frequency across the collection of documents.
 There's one big step missing from your process, however: annotating a training set. Before you train your classifier, you'll need to manually annotate a sample of your data with the labels you want to be able to apply automatically using the classifier.
-To make all of this easier, you might want to consider using the Stanford Classifier. It will perform the feature extraction and build the classifier model (supporting several different machine learning algorithms), but you'll still need to annotate the training data by hand.",,
+To make all of this easier, you might want to consider using the Stanford Classifier. It will perform the feature extraction and build the classifier model (supporting several different machine learning algorithms), but you'll still need to annotate the training data by hand."
 p_758d0209fb3d,Tableau can be used as a big datastore as well?,"offer TabPy to set up a server, allowing nice deployments of your work, but in the end you need their desktop application to view the results (i.e. your customers need it to look at the results). This is not free:
-In summary, I'd say Tableau is more of a business intelligence tool, allowing e.g. your non-data-scientist boss or other stakeholders to interactively explore the data and the results of your modelling. Similar to Microsoft's PowerBI.",,
+In summary, I'd say Tableau is more of a business intelligence tool, allowing e.g. your non-data-scientist boss or other stakeholders to interactively explore the data and the results of your modelling. Similar to Microsoft's PowerBI."
 p_dde8ebace1f9,Kmeans large dataset,"we are currently performing a K-MEANS under scikit-learn on a data set containing 236027 observations with 6 variables in double format (64 bits).
 According to our calculations, the complexity of the algorithm is O(n * k * v * i), with n the number of observations, k the number of clusters, v the number of variables and i the number of iterations which is 300 maximum.
 Let (236027 * 3 * 6 * 300) * 64 (size of the double in bits): we have 81570931200 bits which is ~10.1 GB of memory.
@@ -679,10 +687,10 @@ However, by running the algorithm on a 600 GB VM, it crashed due to lack of memo
 Are we wrong in our calculation of the space required for KMEANS?
 Is KMEANS suitable for this volume?
 What solutions are available to us?
-Thanks you",,
+Thanks you"
 p_afeae8120f5a,What is the difference between feature generation and feature extraction?,"in its transformed state (e.g. higher order derivatives). Using too many features can result in multicollinearity or otherwise confound statistical models, whereas extracting the minimum number of features to suit the purpose of your analysis follows the principle of parsimony.
-Enhancing your feature space in this way is often a necessary step in classification of images or other data objects because the raw feature space is typically filled with an overwhelming amount of unstructured and irrelevant data that comprises what's often referred to as ""noise"" in the paradigm of a ""signal"" and ""noise"" (which is to say that some data has predictive value and other data does not). By enhancing the feature space you can better identify the important data which has predictive or other value in your analysis (i.e. the ""signal"") while removing confounding information (i.e. ""noise"").",,
-p_4ea64359f064,Algorithms for text clustering,"Hi this is my first question in the Data Science stack. I want to create an algorithm for text classification. Suppose i have a large set of text and articles. Lets say around 5000 plain texts. I first use a simple function to determine the frequency of all the four and above character words. I then use this as the feature of each training sample. Now i want my algorithm to be able to cluster the training sets to according to their features, which here is the frequency of each word in the article. (Note that in this example, each article would have its own unique feature since each article has a different feature, for example an article has 10 ""water and 23 ""pure"" and another has 8 ""politics"" and 14 ""leverage""). Can you suggest the best possible clustering algorithm for this example?",,
+Enhancing your feature space in this way is often a necessary step in classification of images or other data objects because the raw feature space is typically filled with an overwhelming amount of unstructured and irrelevant data that comprises what's often referred to as ""noise"" in the paradigm of a ""signal"" and ""noise"" (which is to say that some data has predictive value and other data does not). By enhancing the feature space you can better identify the important data which has predictive or other value in your analysis (i.e. the ""signal"") while removing confounding information (i.e. ""noise"")."
+p_4ea64359f064,Algorithms for text clustering,"Hi this is my first question in the Data Science stack. I want to create an algorithm for text classification. Suppose i have a large set of text and articles. Lets say around 5000 plain texts. I first use a simple function to determine the frequency of all the four and above character words. I then use this as the feature of each training sample. Now i want my algorithm to be able to cluster the training sets to according to their features, which here is the frequency of each word in the article. (Note that in this example, each article would have its own unique feature since each article has a different feature, for example an article has 10 ""water and 23 ""pure"" and another has 8 ""politics"" and 14 ""leverage""). Can you suggest the best possible clustering algorithm for this example?"
 p_2b7e05192ef3,Dissmissing features based on correlation with target variable,"Is it valid to dismiss features based on their Pearson correlation values with the target variable in a classification problem?
 say for instance I have a dataset with the following format where the target variable takes 1 or 0:
 [CODE]
@@ -771,7 +779,7 @@ TARGET
 0.00447479817554
 0.101322098561
 -1.74602537678e-05
-0.0103531295754",,
+0.0103531295754"
 p_c71c84ddec0b,Counting the number of trainable parameters in a gradient boosted tree,"I recently ran the gradient boosted tree regressor using scikit-learn via:
 GradientBoostingRegressor()
 This model depends on the following hyperparameters:
@@ -779,74 +787,74 @@ This model depends on the following hyperparameters:
 - Min Samples Leaf ($N_2$)
 - Max Depth ($N_3$)
 which in-turn determine the number of trainable parameters in this model. My question is, how can I count the number of parameters (trainable or otherwise randomly assigned) which determined the final model as a function of the above?
-My guess is $N_1 \times N_2 \times N_3$ but is this correct?",,
+My guess is $N_1 \times N_2 \times N_3$ but is this correct?"
 p_dff134adcaaf,What are some standard ways of computing the distance between documents?,"There's a number of different ways of going about this depending on exactly how much semantic information you want to retain and how easy your documents are to tokenize (html documents would probably be pretty difficult to tokenize, but you could conceivably do something with tags and context.)
 Some of them have been mentioned by ffriend, and the paragraph vectors by user1133029 is a really solid one, but I just figured I would go into some more depth about plusses and minuses of different approaches.
-- Cosine Distance - Tried a true, cosine distance is probably the most common distance metric used generically across multiple domains. With that said, there's very little information in cosine distance that can actually be mapped back to anything semantic, which seems to be non-ideal for this situation.",,
+- Cosine Distance - Tried a true, cosine distance is probably the most common distance metric used generically across multiple domains. With that said, there's very little information in cosine distance that can actually be mapped back to anything semantic, which seems to be non-ideal for this situation."
 p_8de59c46f775,3D point reconstruction from 2D images,"$i$th point in homogeneous coordinates, $\mathcal{I}$ is the intrinsic camera parameters matrix, $\mathcal{E}$ is the extrinsic camera parameters matrix, and $q_i$ is the $i$th projected point with image coordinates $(x_i,y_i)$. (Check out the camera matrix and camera calibration for more.)
 To solve this problem depends on how much information you have (especially regarding the camera parameters) and what assumptions you make (e.g. perspective vs orthographic projection equations). Note there can be some inevitable ambiguity, depending on the number of cameras/images and their view-points, as well as the number/location of corresponding points. If you have some prior knowledge of the 3D structure itself, that can also be used.
 In the two-view case, the
 (grandly named) fundamental matrix and the essential matrix, allow estimation of the 3D point positions (up to translational scaling) based on the epipolar constraints. With more views, one can for example do triangulation via direct linear transformation estimation.
 A nice place to start might be the PhD thesis of Daniel Martinec on Robust Multiview Reconstruction.
-Two libraries of potential interest are OpenCV and OpenMVG.",,
+Two libraries of potential interest are OpenCV and OpenMVG."
 p_6921e87ab26e,Dynamic Time Warping is outdated?,"We have to climb up a steep learning curve when we learn about machine learning. Your question is quite general: One of the tactics I use when learning is divide and conquer. Get some coarse overview about the whole area, then pick some particular area and dig deeper only there.
 Perhaps the question is too general, the best tactic may vary and depend on the area you address.
 But I am not sure if learning the math is always helpful (although it may always be interesting for those who care).
 The algorithms can often be applied in a black box approach, and it may be sometimes not necessary to understand an algorithm in math terms (white box), but sufficient to know it's function, strengths and weaknesses (black box).
-You may be the first one that tests that algorithm for the domain, so pure experimentation is useful in the end.",,
+You may be the first one that tests that algorithm for the domain, so pure experimentation is useful in the end."
 p_9969284eb156,What's the fastest clustering package in Python?,"I'd like to perform clustering analysis on a dataset with 1,300 columns and 500,000 rows.
 I've seen that clustering algorithms are available in SciKit-Learn. But I'm worried that the algorithms will be inefficient on a dataset of this size.
-Is SciKit-Learn slow, and, if it is, what's the best (fastest) clustering package available in Python?",,
-p_37ecd9ac48c0,Inductive Bias in Gaussian process,All supervised learning techniques have some kind of an inductive bias. What is the inductive bias in Gaussian process models ?,,
+Is SciKit-Learn slow, and, if it is, what's the best (fastest) clustering package available in Python?"
+p_37ecd9ac48c0,Inductive Bias in Gaussian process,All supervised learning techniques have some kind of an inductive bias. What is the inductive bias in Gaussian process models ?
 p_6842172b3a87,How does class_weight work in Decision Tree,"The `scikit-learn` implementation of `DecisionTreeClassifier` has a parameter as `class_weight`.
 As per documentation:
 Weights associated with classes in the form {class_label: weight}. If not given, all classes are supposed to have weight one.
 and
 The “balanced” mode uses the values of y to automatically adjust weights inversely proportional to class frequencies in the input data as n_samples / (n_classes * np.bincount(y))
 My understanding is that it should be used in case of imbalanced classes.
-Question: How does the DT (classification) algorithm use this parameter while determining the ideal split for a given node? Does it consider some kind of ""weighted"" majority class instead of simple majority class in a region in the prediction space?",,
+Question: How does the DT (classification) algorithm use this parameter while determining the ideal split for a given node? Does it consider some kind of ""weighted"" majority class instead of simple majority class in a region in the prediction space?"
 p_372781b63115,Can BERT do the next-word-predict task?,"BERT as a Markov Random Field Language Model for details. The authors released source code and a Google Colab notebook. Update: the authors of the MRF article discovered their analysis was flawed and BERT is not a MRF, see this
-Update 2: despite not being meant for next word prediction, there have been attempts at using BERT that way. Here you can find a project that does next word prediction with BERT, XLNet, RoBERTa, etc.",,
+Update 2: despite not being meant for next word prediction, there have been attempts at using BERT that way. Here you can find a project that does next word prediction with BERT, XLNet, RoBERTa, etc."
 p_5661e7a2cf1c,What predictive model to use to impute Gender?,"My data looks like this:
 `birth_date` has 634,990 missing values
 `gender` has 328,849 missing values
 Both of these are a substantial amounts since I have 900k entries, so I can't discard empty rows. For `birth_date` someone recommended using Multivariate imputation by Chained equation (MICE). I don't know what predictive model I should use for `gender`. Of the non-missing data, there are 5x more males than females.
 Can someone tell me what would be best practice here? What would be the best way to fill in the missing values for `gender` ?
-I'm using the data to predict bike-ride duration and final destination (I know they're shown on the table above)",,
+I'm using the data to predict bike-ride duration and final destination (I know they're shown on the table above)"
 p_d28620358b39,How to load a csv file into [Pandas] dataframe if computer runs out of RAM?,"never appear in your tree, at any node. Whereas they might have been relevant at some point. They are not uncompatible, and performing a dimensionality reduction may increase the accuracy of your task for a further classifier (as decision trees).
-However, decision trees are also used for dimensionality reduction: After being trained, one might scan the features importance within the decision tree, i.e. how much each feature is used to create a split a different nodes. based on this new knowledge, you can used only the most important features to train another classifier.",,
+However, decision trees are also used for dimensionality reduction: After being trained, one might scan the features importance within the decision tree, i.e. how much each feature is used to create a split a different nodes. based on this new knowledge, you can used only the most important features to train another classifier."
 p_5d936d898779,How can I check the correlation between features and target variable?,"Now using some machine learning on this data is not likely to work. There just is not sufficient data to extract some relevant information between your large number of features and the loan amount.
 You need at at least 10 times more instances than features in order to expect to get some good results.
 To only obtain the correlation between a feature and a subset of the features you can do
 [CODE]
 df[['Income', 'Education', 'LoanAmount']].corr()['LoanAmount'][:]
 [/CODE]
-This will take a subset of the DataFrame and then apply the same corr() function as above. Make sure that the subset of columns selected includes the column with which you want to calculate the correlation, in this example that's 'LoanAmount'.",,
+This will take a subset of the DataFrame and then apply the same corr() function as above. Make sure that the subset of columns selected includes the column with which you want to calculate the correlation, in this example that's 'LoanAmount'."
 p_2abb6b661d67,"Instead of one-hot encoding, can I store the same information in one column using a single value?","and models of selective attention and recognition. They are also common in artificial neural networks and neuromorphic analog VLSI circuits. It has been formally proven that the winner-take-all operation is computationally powerful compared to other nonlinear operations, such as thresholding.
-In many practical cases, there is not only one single neuron which becomes active but there are exactly k neurons which become active for a fixed number k. This principle is referred to as k-winners-take-all.",,
+In many practical cases, there is not only one single neuron which becomes active but there are exactly k neurons which become active for a fixed number k. This principle is referred to as k-winners-take-all."
 p_3dc29f395bf5,Classify ciphertext vs. plaintext,"What would be the best approach for classifying non-English (Sinhala / Tamil) text? Currently I use Fasttext. Are there any better options?
-I want to classify user questions into chatbot intents. Therefore, there may be many target classes.",,
+I want to classify user questions into chatbot intents. Therefore, there may be many target classes."
 p_cae49dcf12a6,Proper masking in the transformer model,"TensorFlow allows for custom gradient functions with `tf.custom_gradient`.
-You could write a decorator that would return specific gradient values for specific values of x. The loss function would not need to be evaluated.",,
-p_f8519d16eff5,What is a better input for Word2Vec?,"The answer to this question is that it depends. The primary approach is to pass in the tokenized sentences (so `SentenceCorpus` in your example), but depending on what your goal is and what the corpus is you're looking at, you might want to instead use the entire article to learn the embeddings. This is something you might not know ahead of time -- so you'll have to think about how you want to evaluate the quality of the embeddings, and do some experiments to see which 'kind' of embeddings are more useful for your task(s).",,
+You could write a decorator that would return specific gradient values for specific values of x. The loss function would not need to be evaluated."
+p_f8519d16eff5,What is a better input for Word2Vec?,"The answer to this question is that it depends. The primary approach is to pass in the tokenized sentences (so `SentenceCorpus` in your example), but depending on what your goal is and what the corpus is you're looking at, you might want to instead use the entire article to learn the embeddings. This is something you might not know ahead of time -- so you'll have to think about how you want to evaluate the quality of the embeddings, and do some experiments to see which 'kind' of embeddings are more useful for your task(s)."
 p_646fbce26fa7,Different encoders applied to a dataset,"There were a few different techniques. One popular one was stacked autoencoders, where each layer was trained separately.
 Essentially this was done by progressively growing the autoencoder, two layers at a time (one encode layer, plus equivalent decode layer), followed by complete training at each step of growth.
-If learning from a fixed training set, you could store the encoded representation of the whole dataset so far as input into next stage of training, saving some computation when building up the layers.",,
+If learning from a fixed training set, you could store the encoded representation of the whole dataset so far as input into next stage of training, saving some computation when building up the layers."
 p_962d4eacf5b5,Learning time of arrival (ETA) from historical location data of vehicle,"Based on what I figured out from your problem:
 1
 - You can easily convert your data to a graph using Networkx, igraph or any other tool/library/software. Then what you need is a Shortest Path Algorithm (Dijkstra is widely used and implemented in all graph/network analysis softwares). Once you created the graph you can simply calculate the average estimated time.
 - For turning the problem into a Learning Problem, you can use historical time estimations for different paths and assign a weight to an edge proportional to the property of that edge (e.g. traffic jam probability, time conditions) and try to predict the ETA for a new query.
 2
-- You can also turn it into a Network Science Problem and use Graph Theoretc approaches to approach the question. You can start with statistical analysis of nodes and edges attributes e.g. passing time distribution, shortest path length distribution, probabilistic modeling of traffic jam and so on to see if some meaningful insight leads you the next step.",,
+- You can also turn it into a Network Science Problem and use Graph Theoretc approaches to approach the question. You can start with statistical analysis of nodes and edges attributes e.g. passing time distribution, shortest path length distribution, probabilistic modeling of traffic jam and so on to see if some meaningful insight leads you the next step."
 p_6dc11c9a2a30,How does multi-view diffusion maps improve data representation?,"In the paper Nadler et al. showed how to design a kernel that reproduces the diffusion induced by a Fokker–Planck equation. They also explained that, when the data approximate a manifold, one can recover the geometry of this manifold by computing an approximation of the Laplace–Beltrami operator. This computation is completely insensitive
 to the distribution of the points and therefore provides a separation of the statistics and the geometry of the
 data. Since diffusion maps give a global description of the data-set, they can measure the distances between pairs of sample points in the manifold in which the data is embedded. Applications based on diffusion maps include face recognition, spectral clustering, low dimensional representation of images, image segmentation, 3D model segmentation, speaker verification and identification, sampling on manifolds, anomaly detection, image inpainting, revealing brain resting state networks organization and so on.
-Furthermore, the diffusion maps framework has been productively extended to complex networks, revealing a functional organisation of networks which differs from the purely topological or structural one.",,
+Furthermore, the diffusion maps framework has been productively extended to complex networks, revealing a functional organisation of networks which differs from the purely topological or structural one."
 p_9ba5b7c57ab3,To which category does this algorithm belongs?,"In a study of different scores Brown et al. recommended the joint mutual information as a good score for feature selection. The score tries to find the feature, that adds the most new information to the already selected features, in order to avoid redundancy. The score is formulated as follows:
 JMI(fi)=∑fj∈S(I(fi;c)+I(fi;c|fj))=∑fj∈S[I(fj;c)+I(fi;c)−(I(fi;fj)−I(fi;fj|c))]
-The score uses the conditional mutual information and the mutual information to estimate the redundancy between the already selected features (fj∈S) and the feature under investigation (fi).",,
+The score uses the conditional mutual information and the mutual information to estimate the redundancy between the already selected features (fj∈S) and the feature under investigation (fi)."
 p_1b57d60b7e17,How does the algorithm reduce distance calculations to less than 3n²?,"it the distance is below a threshold that you set. ""Feature"" here would be either some low-level polygon property, e.g. x and y coordinates of vertices, or an abstraction, e.g. perimeter, area, no. vertices, mean side length/side length variance, etc.
-For the second part, it really depends on the nature of your constraints/objective functions. Are they convex? Uni- or multi-modal? Single or multi-objective? Do you want to incorporate some domain knowledge (i.e. knowledge about what ""good"" transformations would be?)? One can really not tell without further details. Evolutionary algorithms are quite versatile but expensive methods (although some argue on that). If you can spare the possibly large amount of function evaluations, you could try EAs as a first step, and then refine your approach.",,
+For the second part, it really depends on the nature of your constraints/objective functions. Are they convex? Uni- or multi-modal? Single or multi-objective? Do you want to incorporate some domain knowledge (i.e. knowledge about what ""good"" transformations would be?)? One can really not tell without further details. Evolutionary algorithms are quite versatile but expensive methods (although some argue on that). If you can spare the possibly large amount of function evaluations, you could try EAs as a first step, and then refine your approach."
 p_032809d36f49,What are the most known ML-models that use complex numbers? (if there are any),"As it turns out there are Neural Networks which are designed to work with complex numbers:
 A Survey of Complex-Valued Neural Networks
 Artificial neural networks (ANNs) based machine learning models and
@@ -865,7 +873,7 @@ activation function, learning and optimization, input and output
 representations, and their applications in tasks such as signal
 processing and computer vision are provided, followed by a discussion
 on some pertinent challenges and future research directions.
-There are also complex-valued SVMs:",,
+There are also complex-valued SVMs:"
 p_bfdc9c32372e,Failed to convert a NumPy array to a Tensor (Unsupported object type float) in Python,"In most cases a practicing data scientist creates his own working environment on personal computed installing preferred software packages. Normally it is sufficient and efficient use of computing resources, because to run a virtual machine (VM) on your main machine you have to allocate a significant portion of RAM for it. The software will run noticeably slower on both the main and the virtual machine unless a lot of RAM.
 Due to this impact on speed it is not common to use VMs as main working environment but they are a good solution in several cases when there is a need of additional working environment.
 The VMs be considered when:
@@ -873,37 +881,31 @@ The VMs be considered when:
 environments when teaching a course or doing a presentation on a
 conference.
 - There is a need to save and recreate an exact environment for an experiment or a calculation.
-- There is a need to run a different OS or to test a solution on a tool that runs on a different OS.",,
+- There is a need to run a different OS or to test a solution on a tool that runs on a different OS."
 p_dc196c263065,Explain forward filling and backward filling (data filling),"Yes you are correct. Forward filling and backward filling are two approaches to fill missing values.
 Forward filling means fill missing values with previous data.
 Backward filling means fill missing values with next data point.
-You can refer the below url for more on missing values:",,
+You can refer the below url for more on missing values:"
 p_decdf7a93f58,Uses of NoSQL database in data science,"These are my thoughts:
 This seems to me a more reasonable approach than just making up values, but I have no theoretical justification for this.
 Actually, there is not much theoretical justification for classical imputation. I think your method makes sense when just very few of the predictors have missing values. For instance, if there is just one predictor that has missing values, you can build a model to imput those missing values. However, as you said, things scale very badly. Moreover, apart from computational issues, if there are lots of missing values in every predictor your data is not very good, and therefore any predictive model won't be very good anyway.
-This is done sometimes, but I don't think there's any library in R that implements it, you'll have to code it yourself (I don't think it is difficult). If you do it and your final model is a logistic regression, I don't recommend to fit the missing values with another linear model, as you will suffer from a collinearity problem.",,
-p_eda89376d2f5,Is there a clustering algorithm that works with only pairwise distances as input?,"I'm looking for a clustering algorithm that clusters objects, by using their pairwise distances, without needing to calculate all pairwise distances.
-Normally pairwise clustering is done like this: (see here)
-- Compute full distance matrix between all pairwise combination of objects
-- Assuming that the distances there are non-euclidean, one might use Spectral Clustering or Affinity propagation on the distance matrix and retrieve the clustering results.
-Here comes the however:
-Computing the full distance matrix for all pairwise combination of objects is computationally very expensive. So my though was, whether there are some clustering algorithms that only do lookups on a subset of the pairwise distances, so it is not necessary to compute the full matrix?
-I know Spectral Clustering works also on sparse matrices, but since it is theoretically possible to compute all pairwise distances, which ones should be left out?
-Exited to hear your ideas, thanks!",,
+This is done sometimes, but I don't think there's any library in R that implements it, you'll have to code it yourself (I don't think it is difficult). If you do it and your final model is a logistic regression, I don't recommend to fit the missing values with another linear model, as you will suffer from a collinearity problem."
+p_ed9f87396c08,How does NGR improve probabilistic forecasts in atmospheric sciences?,"probabilities can be combined with the initial state vector to provide the most probable initial state given the observations. The forward and backward probabilities need only be combined to infer the most probable states between the initial and final points.
+The calculations above reveal that the most probable weather state on every day except for the third one was ""rain"". They tell us more than this, however, as they now provide a way to quantify the probabilities of each state at different times. Perhaps most importantly, our value at 𝜸𝟓 quantifies our knowledge of the state vector at the end of the observation sequence. We can then use this to predict the probability of the various weather states tomorrow as well as the probability of observing an umbrella."
 p_315176739163,Algorithms for text clustering,"and multiprocessor parallel processing. You most likely are aware of the following, but I will mention it just in case. Natural Language Toolkit (NLTK) for `Python` contains modules for clustering/classifying/categorizing text. Check the relevant chapter in the NLTK Book. UPDATE:
-Speaking of algorithms, it seems that you've tried most of the ones from `scikit-learn`, such as illustrated in this topic extraction example. However, you may find useful other libraries, which implement a wide variety of clustering algorithms, including Non-Negative Matrix Factorization (NMF). One of such libraries is Python Matrix Factorization (PyMF) (source code). Another, even more interesting, library, also Python-based, is NIMFA, which implements various NMF algorithms. Here's a research paper, describing `NIMFA`. Here's an example from its documentation, which presents the solution for very similar text processing problem of topic clustering.",,
+Speaking of algorithms, it seems that you've tried most of the ones from `scikit-learn`, such as illustrated in this topic extraction example. However, you may find useful other libraries, which implement a wide variety of clustering algorithms, including Non-Negative Matrix Factorization (NMF). One of such libraries is Python Matrix Factorization (PyMF) (source code). Another, even more interesting, library, also Python-based, is NIMFA, which implements various NMF algorithms. Here's a research paper, describing `NIMFA`. Here's an example from its documentation, which presents the solution for very similar text processing problem of topic clustering."
 p_9aa5b356eb4f,Neural Network Learning Rate vs Q-Learning Learning Rate,"I'm just getting into machine learning--mostly Reinforcement Learning--using a neural network trained on Q-values. However, in looking at the hyper-parameters, there are two that seem redundant: the learning rate for the neural network, $\eta$, and the learning rate for Q-learning, $\alpha$. They both seem to change the rate at which the neural net takes new conclusions over old ones.
-So are these two parameters redundant? Do I need to worry about even having $\alpha$ as anything other than 1 if I'm already tuning $\eta$, or do they have ultimately different effects?",,
+So are these two parameters redundant? Do I need to worry about even having $\alpha$ as anything other than 1 if I'm already tuning $\eta$, or do they have ultimately different effects?"
 p_8fa9c9be63a7,What are the main differences between numerical and categorical features in feature engineering?,"In feature engineering, two types of features are commonly used: numerical and categorical.
 Numerical features are continuous values that can be measured on a scale. Examples of numerical features include age, height, weight, and income. Numerical features can be used in machine learning algorithms directly.
 Categorical features are discrete values that can be grouped into categories. Examples of categorical features include gender, color, and zip code. Categorical features typically need to be converted to numerical features before they can be used in machine learning algorithms. This can be done using a variety of techniques, such as one-hot encoding, label encoding, and ordinal encoding.
-The type of feature that is used in feature engineering depends on the specific machine learning algorithm that is being used. Some machine learning algorithms, such as decision trees, can handle both numerical and categorical features. Other machine learning algorithms, such as linear regression, can only handle numerical features.",,
+The type of feature that is used in feature engineering depends on the specific machine learning algorithm that is being used. Some machine learning algorithms, such as decision trees, can handle both numerical and categorical features. Other machine learning algorithms, such as linear regression, can only handle numerical features."
 p_cf60c0fa24e2,Learning word embeddings using RNN,"The common way of learning word embeddings is based on BOW, and Skip-gram models.
 Is it possible to train a RNN-based architecture like GRU or LSTM with random sentences from a large corpus to learn word embeddings? Basically, we train a network with positive and negative samples, and back-propagate into word vectors. What are the drawbacks of this technique?
-Any reference to similar works is highly appreciated.",,
-p_f2723bb2f59f,How does intersection of complements approach handle overlapping groups in Lasso?,"Lasso variants have been created in order to remedy limitations of the original technique and to make the method more useful for particular problems. Almost all of these focus on respecting or exploiting dependencies among the covariates.
-Elastic net regularization adds an additional ridge regression-like penalty that improves performance when the number of predictors is larger than the sample size, allows the method to select strongly correlated variables together, and improves overall prediction accuracy.
-Group lasso allows groups of related covariates to be selected as a single unit, which can be useful in settings where it does not make sense to include some covariates without others. Further extensions of group lasso perform variable selection within individual groups (sparse group lasso) and allow overlap between groups (overlap group lasso).",,
+Any reference to similar works is highly appreciated."
+p_f27109b1b1fc,Multiclass Classification and log_loss,"I would really appreciate if someone could explain the log loss cost function And the use of it in measuring a classification model performance.
+I have read a few articles but most of them concentrate on mathematics and not on intuitive explanation and also a basic implementation using python with a small dataset would really helpful, So I can understand it better.
+It would really help many looking for the same here. Thanks."
 p_446341c16e47,Research in random forest algorithms able to switch data sets,"Semi-Supervised Learning
 The combination of unsupervised learning and supervised learning is referred to as `semi-supervised learning`, which is the concept that I believe you are searching for.
 `Label propagation` is often cited when outlining the heuristics of `semi-supervised learning`. The essence is to employ clustering, but to use a tiny set of known cases in order to derive (or propogate) the labels of the clusters. Hence one is able to use a small set of labeled cases to classify a much larger set of unsupervised data.
@@ -912,7 +914,7 @@ Here are some references:
 - The scikit learn User Guide is often a useful starting point and has a label propogation routine.
 - There are, in fact, papers treating `semi-supervised` `random forest` models.
 - Another one here
-Hope this helps!",,
+Hope this helps!"
 p_d00455b339a0,imblearn error installing smote,"[CODE]
 from imblearn.over_sampling import ADASYN, SMOTE, RandomOverSampler
 from imblearn.under_sampling import NearMiss, RandomUnderSampler
@@ -923,4 +925,4 @@ X_ROS, y_ROS = ros.fit_sample(testing_tfidf, testing_target)
 smt = SMOTE(random_state=777, k_neighbors=1)
 rus = RandomUnderSampler(random_state=777)
 [/CODE]
-Good article for reference",,
+Good article for reference"

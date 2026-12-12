@@ -101,6 +101,7 @@ PAIRS_DIR = PROCESSED / "pairs"
 PAIRS_STATS_PATH = PAIRS_DIR / "stats.json"
 AUDIT_PATH = EVAL / "label_audit.csv"
 AUDIT_KEY_PATH = EVAL / "label_audit_key.csv"
+AUDIT_JUDGE_PATH = PROCESSED / "label_audit_judge.jsonl"
 DATA_CARD_PATH = REPORTS / "data_card.md"
 
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
@@ -108,6 +109,8 @@ FILTER_BASE_MODEL = "prajjwal1/bert-mini"
 CROSS_ENCODER_REF = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 GEN_MODEL = "qwen2.5:3b"
 JUDGE_MODEL = "llama3.1:8b"
+JUDGE_NUM_CTX = 4096
+JUDGE_MAX_TOKENS = 150
 
 TOP_K = 10
 RRF_K = 60

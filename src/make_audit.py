@@ -1,11 +1,10 @@
-"""Draw a stratified sample of training pairs for blind manual labelling."""
+"""Draw a stratified sample of training pairs for the LLM judge."""
 
 import argparse
 import csv
 import json
 import random
 
-from src.audit_io import read_annotations
 from src.config import AUDIT_EXCLUDED_PAIRS, AUDIT_KEY_PATH, AUDIT_N, AUDIT_PATH, PAIRS_DIR, SEED
 
 STRATA = {"positive": 1 / 3, "hard_retrieved": 1 / 3, "same_thread_question": 1 / 6, "random": 1 / 6}
@@ -22,28 +21,18 @@ def draw_sample(pairs: list[dict], n: int) -> list[dict]:
     return sample
 
 
-def spreadsheet_safe(text: str) -> str:
-    """Keep spreadsheets from reading a text that starts like a formula."""
-    return f" {text}" if text[:1] in "=+-@" else text
-
-
 def main(force: bool) -> None:
-    """Write the blind annotation sheet and the separate key."""
-    if AUDIT_PATH.exists():
-        if any(row["human_label"] for row in read_annotations(AUDIT_PATH)):
-            raise SystemExit(f"{AUDIT_PATH.name} already contains human labels; move it away to draw a new sample")
-        if not force:
-            print(f"{AUDIT_PATH.name} exists, skipping (use --force to redraw)")
-            return
+    """Write the blind sheet and the separate key."""
+    if AUDIT_PATH.exists() and not force:
+        print(f"{AUDIT_PATH.name} exists, skipping (use --force to redraw)")
+        return
     with (PAIRS_DIR / "train.jsonl").open(encoding="utf-8") as f:
         pairs = [json.loads(line) for line in f]
     sample = draw_sample([p for p in pairs if p["pair_id"] not in AUDIT_EXCLUDED_PAIRS], AUDIT_N)
     with AUDIT_PATH.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(["pair_id", "query", "chunk_text", "human_label", "comment"])
-        writer.writerows(
-            [p["pair_id"], spreadsheet_safe(p["query"]), spreadsheet_safe(p["text"]), "", ""] for p in sample
-        )
+        writer.writerow(["pair_id", "query", "chunk_text"])
+        writer.writerows([p["pair_id"], p["query"], p["text"]] for p in sample)
     with AUDIT_KEY_PATH.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["pair_id", "pair_type", "label", "query_source"])
@@ -53,5 +42,5 @@ def main(force: bool) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--force", action="store_true", help="redraw the sample if nothing is annotated yet")
+    parser.add_argument("--force", action="store_true", help="redraw the sample")
     main(parser.parse_args().force)
