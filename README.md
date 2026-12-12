@@ -36,8 +36,9 @@ python -m src.gen_queries                 # synthetic questions for article chun
 python -m src.gen_queries --refilter      # re-apply the quality filters without regenerating
 python -m src.eval_retrieval --queries synthetic
 python -m src.build_dataset               # relevance pairs (over 1 h on CPU; resumable, --estimate 100 to time it)
-python -m src.make_audit                  # 150 pairs to label by hand in eval/label_audit.csv
-python -m src.score_audit                 # once human_label is filled: agreement with the automatic labels
+python -m src.make_audit                  # 150 pairs for the LLM judge, label hidden
+python -m src.judge_audit                 # llama3.1:8b through Ollama (~2 h on CPU; resumable)
+python -m src.score_audit                 # agreement between the judge and the automatic labels
 pytest -q
 ```
 
