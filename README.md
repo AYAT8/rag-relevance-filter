@@ -39,6 +39,8 @@ python -m src.build_dataset               # relevance pairs (over 1 h on CPU; re
 python -m src.make_audit                  # 150 pairs for the LLM judge, label hidden
 python -m src.judge_audit                 # llama3.1:8b through Ollama (~2 h on CPU; resumable)
 python -m src.score_audit                 # agreement between the judge and the automatic labels
+python -m src.train_filter --limit 200 --epochs 1   # quick end-to-end test on CPU (~2 min, scores are meaningless)
+python -m src.make_kaggle_bundle          # kaggle_bundle.zip for the GPU training
 pytest -q
 ```
 
@@ -96,6 +98,17 @@ These questions are much easier than real queries: they stay lexically close to 
 | Test | 805 | 4,895 | 1,086 | 3,809 |
 
 Construction rules, statistics and limitations: [reports/data_card.md](reports/data_card.md).
+
+## Training on Kaggle
+
+The filter is a `prajjwal1/bert-mini` cross-encoder with one logit, trained with a weighted binary cross-entropy. `src/train_filter.py` runs unchanged on CPU and GPU.
+
+1. Run `python -m src.make_kaggle_bundle` and upload `kaggle_bundle.zip` as a private Kaggle dataset.
+2. Import `notebooks/02_train_filter_kaggle.ipynb` in Kaggle and add that dataset as input.
+3. In the settings, choose the **GPU T4 x2** accelerator and turn **Internet** on (the base models come from the Hugging Face Hub).
+4. Run all cells, then download `filter_outputs.zip` from the Output tab and extract it into `runs/filter/`.
+
+The best epoch is the one with the highest validation PR-AUC, and the decision threshold maximises F2 on validation. The test split is only used for the final comparison with three baselines (bge-small cosine, ms-marco cross-encoder, random), each with its own validation threshold.
 
 ## Project status
 
