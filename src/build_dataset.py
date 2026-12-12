@@ -10,15 +10,18 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 import pandas as pd
+from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import GroupShuffleSplit
 from tqdm import tqdm
 
 from src.config import (
     CE_BATCH_SIZE,
+    CE_FN_FLOOR,
     CHUNKS_PATH,
     CROSS_ENCODER_REF,
     MAX_POS_PER_QUERY,
     N_HARD_NEG,
+    N_HARD_NEG_MAX_QUESTIONS,
     N_RANDOM_NEG,
     N_SAME_THREAD_Q_NEG,
     NEG_CANDIDATES,
@@ -118,6 +121,13 @@ def random_negatives(query: Query, corpus: Corpus, avoid: set[str], n: int) -> l
     return picked
 
 
+def candidate_decision(is_question: bool, n_questions: int, ce_score: float, best_positive: float) -> str:
+    """Keep, skip or remove a candidate; a question holds no answer, so it is never a false negative."""
+    if is_question:
+        return "kept" if n_questions < N_HARD_NEG_MAX_QUESTIONS else "question_cap"
+    return "false_negative" if ce_score >= max(best_positive, CE_FN_FLOOR) else "kept"
+
+
 def build_query_record(query: Query, ranking: list[str], corpus: Corpus, score: ScoreFn) -> dict:
     """Select and score every pair of one query, replacing likely false negatives."""
     reasons = {c: exclusion_reason(query, c, corpus) for c in ranking}
@@ -137,16 +147,23 @@ def build_query_record(query: Query, ranking: list[str], corpus: Corpus, score: 
     add_scores([*query.positives, *same_thread, *randoms, *candidates[:N_HARD_NEG]])
     best_positive = max(scores[c] for c in query.positives)
 
+    ranks = {c: r for r, c in enumerate(ranking, start=1)}
     hard: list[str] = []
-    removed: list[str] = []
+    examined: list[dict] = []
+    n_questions = 0
     for i, chunk_id in enumerate(candidates):
         if len(hard) == N_HARD_NEG:
             break
         if chunk_id not in scores:
             add_scores(candidates[i:i + N_HARD_NEG - len(hard)])
-        (removed if scores[chunk_id] >= best_positive else hard).append(chunk_id)
+        is_question = corpus.chunks[chunk_id]["role"] == "question"
+        decision = candidate_decision(is_question, n_questions, scores[chunk_id], best_positive)
+        if decision == "kept":
+            hard.append(chunk_id)
+            n_questions += is_question
+        examined.append({"chunk_id": chunk_id, "retrieval_rank": ranks[chunk_id],
+                         "ce_score": round(scores[chunk_id], 4), "decision": decision})
 
-    ranks = {c: r for r, c in enumerate(ranking, start=1)}
     typed = [
         *((c, 1, "positive") for c in query.positives),
         *((c, 0, "hard_retrieved") for c in hard),
@@ -157,8 +174,7 @@ def build_query_record(query: Query, ranking: list[str], corpus: Corpus, score: 
         "query_id": query.query_id,
         "pairs": [make_pair(query, c, label, kind, ranks.get(c), scores[c], corpus) for c, label, kind in typed],
         "excluded": dict(Counter(r for r in reasons.values() if r)),
-        "false_negatives": removed,
-        "hard_examined": len(hard) + len(removed),
+        "candidates": examined,
     }
 
 
@@ -218,20 +234,25 @@ def split_stats(records: list[dict], positive_docs: dict[str, str], split: str, 
     pairs = [p for r in records for p in r["pairs"]]
     positives = [p for p in pairs if p["label"] == 1]
     negatives = [p for p in pairs if p["label"] == 0]
-    removed = sum(len(r["false_negatives"]) for r in records)
-    examined = sum(r["hard_examined"] for r in records)
+    decisions = count_decisions(records)
     by_source = {}
     for source in sorted({p["query_source"] for p in pairs}):
         subset = [r for r in records if r["pairs"][0]["query_source"] == source]
         source_pos = [p for p in positives if p["query_source"] == source]
-        source_removed = sum(len(r["false_negatives"]) for r in subset)
+        source_decisions = count_decisions(subset)
+        source_hard = [sum(p["pair_type"] == "hard_retrieved" for p in r["pairs"]) for r in subset]
         by_source[source] = {
             "queries": len(subset),
             "pairs": sum(len(r["pairs"]) for r in subset),
             "pct_positives_not_in_top20": pct(sum(p["retrieval_rank"] is None for p in source_pos), len(source_pos)),
-            "false_negatives_removed": source_removed,
-            "pct_examined_removed": pct(source_removed, sum(r["hard_examined"] for r in subset)),
-            "queries_with_removal": sum(bool(r["false_negatives"]) for r in subset),
+            "hard_candidates_examined": source_decisions.total(),
+            "false_negatives_removed": source_decisions["false_negative"],
+            "pct_examined_removed": pct(source_decisions["false_negative"], source_decisions.total()),
+            "skipped_by_question_cap": source_decisions["question_cap"],
+            "queries_without_hard_negative": source_hard.count(0),
+            "queries_with_fewer_hard_negatives": sum(n < N_HARD_NEG for n in source_hard),
+            "pct_question_chunks_in_negatives": question_share([p for p in negatives if p["query_source"] == source]),
+            "cross_encoder_auc": cross_encoder_auc([p for p in pairs if p["query_source"] == source]),
         }
     foreign = [positive_docs.get(corpus.chunks[p["chunk_id"]]["doc_id"], split) != split for p in negatives]
     return {
@@ -243,15 +264,41 @@ def split_stats(records: list[dict], positive_docs: dict[str, str], split: str, 
         "by_pair_type": {t: sum(p["pair_type"] == t for p in pairs) for t in PAIR_TYPES},
         "by_query_source": by_source,
         "pct_positives_not_in_top20": pct(sum(p["retrieval_rank"] is None for p in positives), len(positives)),
-        "false_negatives_removed": removed,
-        "hard_candidates_examined": examined,
-        "pct_examined_removed": pct(removed, examined),
+        "hard_candidates_examined": decisions.total(),
+        "false_negatives_removed": decisions["false_negative"],
+        "pct_examined_removed": pct(decisions["false_negative"], decisions.total()),
         "queries_with_fewer_hard_negatives": sum(
             sum(p["pair_type"] == "hard_retrieved" for p in r["pairs"]) < N_HARD_NEG for r in records
         ),
         "exclusions_by_reason": dict(sum((Counter(r["excluded"]) for r in records), Counter())),
         "pct_negatives_from_positive_docs_of_other_splits": pct(sum(foreign), len(negatives)),
     }
+
+
+def count_decisions(records: list[dict]) -> Counter:
+    """Number of examined candidates per decision."""
+    return Counter(c["decision"] for r in records for c in r["candidates"])
+
+
+def question_share(negatives: list[dict]) -> dict[str, float]:
+    """Percentage of forum question chunks among the retrieved and among all negatives."""
+    hard = [p for p in negatives if p["pair_type"] == "hard_retrieved"]
+    return {
+        name: pct(sum(p["chunk_role"] == "question" for p in subset), len(subset))
+        for name, subset in (("hard_retrieved", hard), ("all", negatives))
+    }
+
+
+def cross_encoder_auc(pairs: list[dict]) -> dict[str, float]:
+    """AUC of the cross-encoder score: overall, without same-thread questions, and against each negative type."""
+    kinds = {p["pair_type"] for p in pairs}
+    subsets = {"all": kinds, "without_same_thread_question": kinds - {"same_thread_question"}}
+    subsets |= {kind: {"positive", kind} for kind in PAIR_TYPES[1:] if kind in kinds}
+    aucs = {}
+    for name, kept in subsets.items():
+        subset = [p for p in pairs if p["pair_type"] in kept]
+        aucs[name] = round(float(roc_auc_score([p["label"] for p in subset], [p["ce_score"] for p in subset])), 3)
+    return aucs
 
 
 def pct(value: int, base: int) -> float:
@@ -284,7 +331,7 @@ def fingerprint(queries: list[Query]) -> dict:
         "queries_sha1": hashlib.sha1(content.encode()).hexdigest(),
         "retrieval_mode": RETRIEVAL_MODE,
         "cross_encoder": CROSS_ENCODER_REF,
-        "params": [NEG_CANDIDATES, N_HARD_NEG, N_SAME_THREAD_Q_NEG, N_RANDOM_NEG, MAX_POS_PER_QUERY, SEED],
+        "params": [NEG_CANDIDATES, N_HARD_NEG, N_HARD_NEG_MAX_QUESTIONS, CE_FN_FLOOR, N_SAME_THREAD_Q_NEG, N_RANDOM_NEG, MAX_POS_PER_QUERY, SEED],
     }
 
 
