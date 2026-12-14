@@ -25,3 +25,6 @@ models/**
 runs/**
 !runs/**/
 !runs/**/.gitkeep
+
+# Answers with the full text of the retrieved chunks
+evaluation/answers.jsonl

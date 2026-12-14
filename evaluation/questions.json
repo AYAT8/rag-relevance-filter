@@ -1,0 +1,102 @@
+[
+  {
+    "id": "article_01",
+    "type": "article",
+    "question": "What are the measures taken to improve interpretability in neuro-fuzzy systems?"
+  },
+  {
+    "id": "article_02",
+    "type": "article",
+    "question": "At what point does sample size matter for the accuracy of p-value estimation?"
+  },
+  {
+    "id": "article_03",
+    "type": "article",
+    "question": "What happens if an interaction term is omitted in a model?"
+  },
+  {
+    "id": "article_04",
+    "type": "article",
+    "question": "What are the benefits of using multimodal learning in deep learning models?"
+  },
+  {
+    "id": "article_05",
+    "type": "article",
+    "question": "What does the acronym SARSA stand for in reinforcement learning?"
+  },
+  {
+    "id": "article_06",
+    "type": "article",
+    "question": "What are the three main groups Verma et al. used for defining these measures?"
+  },
+  {
+    "id": "article_07",
+    "type": "article",
+    "question": "What challenges does the Mountain Car problem present in reinforcement learning?"
+  },
+  {
+    "id": "article_08",
+    "type": "article",
+    "question": "What does SGD algorithm represent in terms of gradient descent method?"
+  },
+  {
+    "id": "article_09",
+    "type": "article",
+    "question": "How is Logic Learning Machine (LLM) used in medical fields?"
+  },
+  {
+    "id": "article_10",
+    "type": "article",
+    "question": "What are the key advantages of using GEE over GLMs?"
+  },
+  {
+    "id": "forum_01",
+    "type": "forum",
+    "question": "How to use hashing trick with field-aware factorization machines"
+  },
+  {
+    "id": "forum_02",
+    "type": "forum",
+    "question": "R: Revalue multiple special characters in a data.frame"
+  },
+  {
+    "id": "forum_03",
+    "type": "forum",
+    "question": "When to remove outlier in preparing features for machine learning algorithm"
+  },
+  {
+    "id": "forum_04",
+    "type": "forum",
+    "question": "Calculating optimal number of topics for topic modeling (LDA)"
+  },
+  {
+    "id": "forum_05",
+    "type": "forum",
+    "question": "K-means vs. online K-means"
+  },
+  {
+    "id": "forum_06",
+    "type": "forum",
+    "question": "How to impute Missing values not the usual way?"
+  },
+  {
+    "id": "forum_07",
+    "type": "forum",
+    "question": "Can we compare a word2vec vector with a doc2vec vector?"
+  },
+  {
+    "id": "forum_08",
+    "type": "forum",
+    "question": "How can I use a string as input in a neural network?"
+  },
+  {
+    "id": "forum_09",
+    "type": "forum",
+    "question": "Obtain a model where each feature vector is past few samples and labels are future few samples?"
+  },
+  {
+    "id": "forum_10",
+    "type": "forum",
+    "question": "Methods / Algorithms for rank scales based on cumulative scoring"
+  }
+]

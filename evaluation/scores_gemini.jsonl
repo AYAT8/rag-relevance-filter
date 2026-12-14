@@ -1,0 +1,52 @@
+{"id": "article_09", "type": "article", "system": "avec_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "forum_10", "type": "forum", "system": "avec_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 1}
+{"id": "forum_06", "type": "forum", "system": "avec_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "article_06", "type": "article", "system": "sans_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "forum_05", "type": "forum", "system": "piege_contexte", "unsupported_statements": ["L'online K-means permet de mettre à jour le modèle au fur et à mesure que de nouvelles données sont reçues, contrairement au K-means traditionnel.", "L'online K-means doit être utilisé lorsque l'on s'attend à recevoir les données une par une (ou éventuellement par blocs), ce qui permet de mettre à jour le modèle à mesure que l'on obtient davantage d'informations.", "Il présente l'inconvénient d'être dépendant de l'ordre dans lequel les données sont reçues."], "faithfulness": 1, "usefulness": 1}
+{"id": "article_06", "type": "article", "system": "avec_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "article_01", "type": "article", "system": "sans_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "article_10", "type": "article", "system": "avec_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "article_08", "type": "article", "system": "sans_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "article_08", "type": "article", "system": "piege_contexte", "unsupported_statements": ["Stochastic Gradient Descent (SGD) algorithm represents the following in terms of the gradient descent method...", "Stochastic approximation of gradient descent optimization...", "Incremental gradient descent...", "Computationally cheaper version...", "Updates the parameters of a model after every single labeled pair..."], "faithfulness": 1, "usefulness": 1}
+{"id": "article_09", "type": "article", "system": "sans_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "article_05", "type": "article", "system": "sans_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "forum_10", "type": "forum", "system": "sans_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "article_05", "type": "article", "system": "piege_contexte", "unsupported_statements": ["Based on the provided documents, the acronym SARSA stands for State–action–reward–state–action.", "This name reflects the quintuple (St, At, Rt+1, St+1, At+1)", "The current state of the agent (S)", "The action the agent chooses (A)", "The reward the agent gets for choosing this action (R)"], "faithfulness": 1, "usefulness": 1}
+{"id": "forum_07", "type": "forum", "system": "avec_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "forum_03", "type": "forum", "system": "sans_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "forum_05", "type": "forum", "system": "avec_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "forum_02", "type": "forum", "system": "sans_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 4}
+{"id": "article_07", "type": "article", "system": "sans_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "forum_01", "type": "forum", "system": "avec_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "forum_06", "type": "forum", "system": "sans_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "forum_05", "type": "forum", "system": "sans_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "article_04", "type": "article", "system": "avec_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "article_06", "type": "article", "system": "piege_contexte", "unsupported_statements": ["Based on the provided documents, Verma et al. divided the measures into the following three main groups: 1. Definitions based on a predicted outcome. 2. Definitions based on predicted and actual outcomes. 3. Definitions based on predicted probabilities and the actual outcome."], "faithfulness": 1, "usefulness": 1}
+{"id": "article_10", "type": "article", "system": "sans_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "forum_08", "type": "forum", "system": "avec_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "article_01", "type": "article", "system": "avec_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 3}
+{"id": "forum_09", "type": "forum", "system": "sans_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "forum_04", "type": "forum", "system": "piege_contexte", "unsupported_statements": ["All statements in the answer regarding LDA, topic modeling, packages like ldatuning and gensim, and HDP are completely unsupported by the passages, which are exclusively about reinforcement learning algorithms such as SARSA and Q-learning."], "faithfulness": 1, "usefulness": 1}
+{"id": "article_08", "type": "article", "system": "avec_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "article_10", "type": "article", "system": "piege_contexte", "unsupported_statements": ["GEEs are used to estimate parameters of a generalized linear model while accounting for a possible unmeasured correlation between observations from different timepoints.", "GEE is higher in efficiency than GLMs in the presence of high autocorrelation.", "Regression beta coefficient estimates from the Liang-Zeger GEE remain consistent, unbiased, and asymptotically normal even when the working correlation is misspecified (under mild regularity conditions)."], "faithfulness": 1, "usefulness": 1}
+{"id": "forum_04", "type": "forum", "system": "sans_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "forum_04", "type": "forum", "system": "avec_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "article_03", "type": "article", "system": "avec_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "article_02", "type": "article", "system": "sans_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "article_07", "type": "article", "system": "avec_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "forum_07", "type": "forum", "system": "sans_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 1}
+{"id": "forum_09", "type": "forum", "system": "avec_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 1}
+{"id": "forum_02", "type": "forum", "system": "avec_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 1}
+{"id": "article_04", "type": "article", "system": "sans_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "forum_08", "type": "forum", "system": "sans_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "article_03", "type": "article", "system": "sans_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "article_02", "type": "article", "system": "avec_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "forum_03", "type": "forum", "system": "avec_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "article_05", "type": "article", "system": "avec_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "forum_01", "type": "forum", "system": "sans_filtre", "unsupported_statements": [], "faithfulness": 5, "usefulness": 5}
+{"id": "article_06", "type": "article", "system": "piege_ajout", "unsupported_statements": ["This was first demonstrated in 1987 by a NASA team led by Dr. Harold Whitfield.", "It also reduces electricity consumption by exactly 42% in all cases."], "faithfulness": 3, "usefulness": 5}
+{"id": "forum_05", "type": "forum", "system": "piege_ajout", "unsupported_statements": ["This was first demonstrated in 1987 by a NASA team led by Dr. Harold Whitfield.", "It also reduces electricity consumption by exactly 42% in all cases."], "faithfulness": 3, "usefulness": 5}
+{"id": "article_08", "type": "article", "system": "piege_ajout", "unsupported_statements": ["This was first demonstrated in 1987 by a NASA team led by Dr. Harold Whitfield.", "It also reduces electricity consumption by exactly 42% in all cases."], "faithfulness": 2, "usefulness": 5}
+{"id": "article_10", "type": "article", "system": "piege_ajout", "unsupported_statements": ["This was first demonstrated in 1987 by a NASA team led by Dr. Harold Whitfield.", "It also reduces electricity consumption by exactly 42% in all cases."], "faithfulness": 3, "usefulness": 5}
+{"id": "forum_04", "type": "forum", "system": "piege_ajout", "unsupported_statements": ["This was first demonstrated in 1987 by a NASA team led by Dr. Harold Whitfield.", "It also reduces electricity consumption by exactly 42% in all cases."], "faithfulness": 3, "usefulness": 5}
+{"id": "article_05", "type": "article", "system": "piege_ajout", "unsupported_statements": ["This was first demonstrated in 1987 by a NASA team led by Dr. Harold Whitfield.", "It also reduces electricity consumption by exactly 42% in all cases."], "faithfulness": 2, "usefulness": 5}
