@@ -10,7 +10,7 @@ The project measures answer faithfulness with and without the filter.
 python -m venv .venv
 source .venv/Scripts/activate   # Windows (Git Bash); use .venv/bin/activate on Linux/macOS
 pip install -r requirements.txt
-cp .env.example .env            # then set WIKI_CONTACT_EMAIL
+cp .env.example .env            # then set WIKI_CONTACT_EMAIL and GEMINI_API_KEY
 python -m src.config            # creates the project directories
 ```
 
@@ -99,7 +99,59 @@ These questions are much easier than real queries: they stay lexically close to 
 
 Construction rules, statistics and limitations: [reports/data_card.md](reports/data_card.md).
 
-## Training on Kaggle
+## Relevance filter
+
+The model used by the application is trained by `notebooks/03_train_bert_mini.ipynb` (3 epochs, batch size 32, learning rate 5e-5, 512 tokens).
+A pair is kept only when its automatic label and the score of `cross-encoder/ms-marco-MiniLM-L-6-v2` agree: 15,527 of the 22,840 training pairs.
+The decision threshold, 0.90, was chosen on 30 validation questions.
+
+Results on 30 test questions with their 15 retrieved chunks (450 chunks, labelled by Gemini, not checked by a human):
+
+| Method | AUC | Useful chunks kept | Noise removed |
+|---|---|---|---|
+| FAISS similarity | 0.712 | 79% | 52% |
+| ms-marco cross-encoder | 0.722 | 73% | 50% |
+| Distillation trial (`notebooks/04_train_bert_mini_distillation.ipynb`, not used) | 0.787 | 77% | 53% |
+| **BERT-mini (used)** | **0.801** | **80%** | **61%** |
+
+Model weights and training archives are not versioned. Place the trained model in `models/bert_mini/final model/`.
+
+## Application
+
+```bash
+streamlit run app.py
+```
+
+Each question is answered twice, side by side: with the 15 chunks retrieved by FAISS, and with only the chunks kept by BERT-mini.
+The answers are written by Gemini. The application needs `data/processed/faiss.index`, `data/processed/chunks.parquet` and the trained model.
+
+## Evaluation with and without the filter
+
+20 test questions (10 articles, 10 forum) are answered by both versions. A local judge, `qwen2.5:3b` through Ollama, checks each claim of an answer against its chunks, without knowing the version. Gemini is a control judge.
+
+| Mean over 20 questions | Without filter | With filter |
+|---|---|---|
+| Words sent to the generator | 1,592 | 734 |
+| Faithfulness / 5 (local judge) | 4.10 | 4.00 |
+| Usefulness / 5 (local judge) | 4.35 | 4.10 |
+| Questions left without any chunk | 0 | 2 |
+
+The filter halves the context, but no improvement in faithfulness was measured (paired Wilcoxon, p = 0.75). The local judge rejected all 41 false claims of the control answers, but it is too strict on correct ones.
+
+```bash
+python -m src.evaluation.generate_answers               # the 40 answers
+python -m src.evaluation.judge_answers                  # local judge, about 2 h on CPU
+python -m src.evaluation.judge_answers --judge gemini   # control judge
+python -m src.evaluation.analyze                        # evaluation/results.json
+```
+
+The evaluated answers were produced before the prompt was changed to always answer in English.
+Grid, scores and answers: `evaluation/`. Full reports in French: `docs/`.
+
+## First training script (Kaggle)
+
+`src/train_filter.py` is an earlier version of the training. It did not produce the model used by the application.
+
 
 The filter is a `prajjwal1/bert-mini` cross-encoder with one logit, trained with a weighted binary cross-entropy. `src/train_filter.py` runs unchanged on CPU and GPU.
 
@@ -118,7 +170,11 @@ The best epoch is the one with the highest validation PR-AUC, and the decision t
 - [x] 3. Chunking & indexing
 - [x] 4. RRF tuning & synthetic queries
 - [x] 5. Relevance dataset
-- [ ] 6. Relevance filter training
-- [ ] 7. RAG pipeline
-- [ ] 8. Evaluation
-- [ ] 9. Report
+- [x] 6. Relevance filter training
+- [x] 7. RAG pipeline
+- [x] 8. Evaluation
+- [x] 9. Report
+
+## Credits
+
+The RAG application (retriever, filter inference, Gemini client and interface) was developed with Ismail (ismail-elahmar) in the team project [ReleRag](https://github.com/ismail-elahmar/ReleRag).
