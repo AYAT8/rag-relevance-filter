@@ -111,7 +111,7 @@ Results on 30 test questions with their 15 retrieved chunks (450 chunks, labelle
 |---|---|---|---|
 | FAISS similarity | 0.712 | 79% | 52% |
 | ms-marco cross-encoder | 0.722 | 73% | 50% |
-| Distillation trial (`notebooks/04_train_bert_mini_distillation.ipynb`, not used) | 0.787 | 77% | 53% |
+| Distillation trial (not used) | 0.787 | 77% | 53% |
 | **BERT-mini (used)** | **0.801** | **80%** | **61%** |
 
 Model weights and training archives are not versioned. Place the trained model in `models/bert_mini/final model/`.
@@ -156,7 +156,7 @@ Grid, scores and answers: `evaluation/`. Full reports in French: `docs/`.
 The filter is a `prajjwal1/bert-mini` cross-encoder with one logit, trained with a weighted binary cross-entropy. `src/train_filter.py` runs unchanged on CPU and GPU.
 
 1. Run `python -m src.make_kaggle_bundle` and upload `kaggle_bundle.zip` as a private Kaggle dataset.
-2. Import `notebooks/02_train_filter_kaggle.ipynb` in Kaggle and add that dataset as input.
+2. Import its notebook in Kaggle (no longer in the project, available as `notebooks/02_train_filter_kaggle.ipynb` in commit `c8c8c19`) and add that dataset as input.
 3. In the settings, choose the **GPU T4 x2** accelerator and turn **Internet** on (the base models come from the Hugging Face Hub).
 4. Run all cells, then download `filter_outputs.zip` from the Output tab and extract it into `runs/filter/`.
 
