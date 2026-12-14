@@ -24,6 +24,7 @@ python-dotenv>=1.0
 
 # LLM
 ollama>=0.3
+google-genai>=1.0
 
 # Notebooks and demo
 matplotlib>=3.8
